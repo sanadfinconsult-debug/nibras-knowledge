@@ -1,523 +1,1015 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07345b">
-  <meta name="description" content="نبراس المعرفة للدراسات والاستشارات (NMSC) - مستشارك في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع.">
-  <title>نبراس المعرفة للدراسات والاستشارات | NMSC</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07345b">
 
-  <link rel="icon" href="assets/logo.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+<meta name="description" content="نبراس المعرفة للدراسات والاستشارات (NMSC) - مستشارك في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع.">
+
+<title>نبراس المعرفة للدراسات والاستشارات | NMSC</title>
+
+<link rel="icon" href="assets/logo.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+     
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
 </head>
 
 <body>
 
+<!-- ======================================
+     رأس الموقع
+====================================== -->
+
 <header class="header">
-  <div class="container nav">
 
-    <a class="brand" href="#home">
-      <img src="assets/logo.webp" alt="شعار نبراس المعرفة">
-      <span>
-        <b data-ar="نبراس المعرفة" data-en="Nibras Al-Maarifa">نبراس المعرفة</b>
-        <small data-ar="للدراسات والاستشارات" data-en="Studies and Consulting">للدراسات والاستشارات</small>
-      </span>
-    </a>
+ <div class="container nav">
 
-    <button class="menu-btn" id="menuBtn" type="button"
-      aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+  <a class="brand" href="#home">
 
-    <nav id="navLinks">
-      <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-      <a href="#about" data-ar="التعريف" data-en="About">التعريف</a>
-      <a href="#vision" data-ar="الرؤية والرسالة" data-en="Vision & Mission">الرؤية والرسالة</a>
-      <a href="#goals" data-ar="الأهداف والقيم" data-en="Goals & Values">الأهداف والقيم</a>
-      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
-      <a href="#request" data-ar="اطلب خدمة" data-en="Request a Service">اطلب خدمة</a>
-      <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
-    </nav>
+   <img src="assets/logo.webp" alt="شعار نبراس المعرفة">
 
-    <div class="tools">
-      <button id="langBtn" class="tool-btn" type="button" aria-label="Change language">EN</button>
-      <button id="themeBtn" class="tool-btn" type="button" aria-label="Toggle theme">☾</button>
-    </div>
+   <span>
+    <b data-ar="نبراس المعرفة" data-en="Nibras Al-Maarifa">نبراس المعرفة</b>
+    <small data-ar="للدراسات والاستشارات" data-en="Studies and Consulting">للدراسات والاستشارات</small>
+   </span>
+
+  </a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+  <nav id="navLinks">
+
+   <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+
+   <a href="#about" data-ar="التعريف" data-en="About">التعريف</a>
+
+   <a href="#vision" data-ar="الرؤية والرسالة" data-en="Vision & Mission">الرؤية والرسالة</a>
+
+   <a href="#goals" data-ar="الأهداف والقيم" data-en="Goals & Values">الأهداف والقيم</a>
+
+   <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+
+   <a href="#request" data-ar="اطلب خدمة" data-en="Request a Service">اطلب خدمة</a>
+
+   <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+
+  </nav>
+
+  <div class="tools">
+
+   <button id="langBtn" class="tool-btn" type="button">EN</button>
+
+   <button id="themeBtn" class="tool-btn" type="button" aria-label="Toggle theme">☾</button>
 
   </div>
+
+ </div>
+
 </header>
+
 
 <main>
 
-  <!-- الصفحة الرئيسية -->
-  <section class="hero" id="home">
-    <div class="hero-shade"></div>
-    <div class="hero-decoration hero-decoration-one"></div>
-    <div class="hero-decoration hero-decoration-two"></div>
+<!-- ======================================
+     الصفحة الرئيسية
+====================================== -->
 
-    <div class="container hero-content">
-      <div class="hero-brand-mark">
-        <img class="hero-logo" src="assets/logo.webp" alt="شعار NMSC">
-      </div>
+<section class="hero" id="home">
 
-      <p class="latin">Nibras Al-Maarifa for Studies and Consulting</p>
+ <div class="hero-shade"></div>
 
-      <h1 data-ar="نبراس المعرفة للدراسات والاستشارات"
-          data-en="Nibras Al-Maarifa for Studies and Consulting">
-        نبراس المعرفة للدراسات والاستشارات
-      </h1>
+ <div class="container hero-content">
 
-      <h2>(NMSC)</h2>
+  <img class="hero-logo" src="assets/logo.webp" alt="NMSC logo">
 
-      <div class="hero-pill"
-        data-ar="مستشارك في التحليل الإحصائي والبحث العلمي<br>وتطوير المؤسسات وإدارة المشاريع"
-        data-en="Your consultant in statistical analysis and scientific research<br>institutional development and project management">
-        مستشارك في التحليل الإحصائي والبحث العلمي<br>
-        وتطوير المؤسسات وإدارة المشاريع
-      </div>
+  <p class="latin">Nibras Al-Maarifa for Studies and Consulting</p>
 
-      <p class="experience"
-        data-ar="حلول إحصائية وبحثية وإدارية متكاملة – خبرة 18 عاماً"
-        data-en="Integrated statistical, research and administrative solutions – 18 years of experience">
-        حلول إحصائية وبحثية وإدارية متكاملة – خبرة 18 عاماً
-      </p>
+  <h1
+   data-ar="نبراس المعرفة للدراسات والاستشارات"
+   data-en="Nibras Al-Maarifa for Studies and Consulting">
 
-      <a class="btn gold hero-btn" href="#request"
-        data-ar="اطلب خدمة الآن" data-en="Request a Service Now">
-        اطلب خدمة الآن
-      </a>
-    </div>
+   نبراس المعرفة للدراسات والاستشارات
 
-    <div class="hero-bottom-line"></div>
-  </section>
+  </h1>
 
-  <!-- التعريف والرؤية والرسالة والقيم -->
-  <section class="section" id="about">
-    <div class="container">
+  <h2>(NMSC)</h2>
 
-      <div class="section-title">
-        <span data-ar="نبذة عنا" data-en="Who we are">نبذة عنا</span>
-        <h2 data-ar="التعريف" data-en="About">التعريف</h2>
-      </div>
+  <div
+   class="hero-pill"
+   data-ar="مستشارك في التحليل الإحصائي والبحث العلمي<br>وتطوير المؤسسات وإدارة المشاريع"
+   data-en="Your consultant in statistical analysis, scientific research,<br>institutional development and project management">
 
-      <article class="feature-card">
-        <p
-          data-ar="مؤسسة مهنية رائدة ومتخصصة في تقديم الحلول الإحصائية والبحثية والإدارية، تجمع بين العمق الأكاديمي والخبرة العملية، وتدعم الباحثين والمؤسسات والمشاريع في اتخاذ قرارات دقيقة وفعالة."
-          data-en="A leading professional institution specializing in statistical, research and administrative solutions. It combines academic depth with practical experience and supports researchers, institutions and projects in making accurate and effective decisions.">
-          مؤسسة مهنية رائدة ومتخصصة في تقديم الحلول الإحصائية والبحثية والإدارية، تجمع بين العمق الأكاديمي والخبرة العملية، وتدعم الباحثين والمؤسسات والمشاريع في اتخاذ قرارات دقيقة وفعالة.
-        </p>
-      </article>
+   مستشارك في التحليل الإحصائي والبحث العلمي<br>
+   وتطوير المؤسسات وإدارة المشاريع
 
-      <div class="cards three" id="vision">
+  </div>
 
-        <article class="card">
-          <div class="icon">◎</div>
-          <h3 data-ar="الرؤية" data-en="Vision">الرؤية</h3>
-          <p
-            data-ar="أن نكون المرجع الأول والشريك الموثوق محلياً وإقليمياً في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع."
-            data-en="To be the first reference and trusted partner locally and regionally in statistical analysis, scientific research, institutional development and project management.">
-            أن نكون المرجع الأول والشريك الموثوق محلياً وإقليمياً في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع.
-          </p>
-        </article>
+  <p
+   class="experience"
+   data-ar="حلول إحصائية وبحثية وإدارية متكاملة – خبرة 18 عام"
+   data-en="Integrated statistical, research and administrative solutions – 18 years of experience">
 
-        <article class="card">
-          <div class="icon">✉</div>
-          <h3 data-ar="الرسالة" data-en="Mission">الرسالة</h3>
-          <p
-            data-ar="تقديم خدمات إحصائية وبحثية وإدارية عالية الجودة، ترتكز على الدقة العلمية والابتكار المنهجي، وتسهم في تطوير المعرفة الأكاديمية ورفع كفاءة المؤسسات والمشاريع واستدامتها."
-            data-en="Providing high-quality statistical, research and administrative services based on scientific accuracy and methodological innovation, contributing to academic knowledge and improving the efficiency and sustainability of institutions and projects.">
-            تقديم خدمات إحصائية وبحثية وإدارية عالية الجودة، ترتكز على الدقة العلمية والابتكار المنهجي، وتسهم في تطوير المعرفة الأكاديمية ورفع كفاءة المؤسسات والمشاريع واستدامتها.
-          </p>
-        </article>
+   حلول إحصائية وبحثية وإدارية متكاملة – خبرة 18 عام
 
-        <article class="card">
-          <div class="icon">◇</div>
-          <h3 data-ar="القيم" data-en="Values">القيم</h3>
-          <ul>
-            <li data-ar="الموثوقية." data-en="Reliability.">الموثوقية.</li>
-            <li data-ar="الدقة وتجويد المخرجات." data-en="Accuracy and quality of outputs.">الدقة وتجويد المخرجات.</li>
-            <li data-ar="الاحترافية والتخصص الدقيق." data-en="Professionalism and specialization.">الاحترافية والتخصص الدقيق.</li>
-            <li data-ar="الشفافية والشراكة." data-en="Transparency and partnership.">الشفافية والشراكة.</li>
-            <li data-ar="التميز والابتكار." data-en="Excellence and innovation.">التميز والابتكار.</li>
-            <li data-ar="الالتزام والمسؤولية." data-en="Commitment and responsibility.">الالتزام والمسؤولية.</li>
-          </ul>
-        </article>
+  </p>
 
-      </div>
-    </div>
-  </section>
+ 
+<a
+   class="btn gold"
+   href="#request"
+   data-ar="اطلب خدمة الآن"
+   data-en="Request a Service Now">
 
-  <!-- الأهداف -->
-  <section class="section alt" id="goals">
-    <div class="container">
+   اطلب خدمة الآن
 
-      <div class="section-title">
-        <span data-ar="نحو أثر أفضل" data-en="Towards greater impact">نحو أثر أفضل</span>
-        <h2 data-ar="الأهداف" data-en="Goals">الأهداف</h2>
-      </div>
+</a>
 
-      <div class="panel">
-        <ul class="check-list">
-          <li data-ar="تمكين الباحثين والطلبة من إنتاج أبحاث علمية محكمة توافق المعايير الأكاديمية العالمية."
-              data-en="Empowering researchers and students to produce peer-reviewed scientific research that meets international academic standards.">
-            تمكين الباحثين والطلبة من إنتاج أبحاث علمية محكمة توافق المعايير الأكاديمية العالمية.
-          </li>
-          <li data-ar="الارتقاء بمنظومة التحليل الإحصائي لتقديم قراءات دقيقة تدعم صناعة القرار."
-              data-en="Advancing statistical analysis systems to provide accurate insights that support decision-making.">
-            الارتقاء بمنظومة التحليل الإحصائي لتقديم قراءات دقيقة تدعم صناعة القرار.
-          </li>
-          <li data-ar="مساندة الشركات والمنظمات في بناء خطط استراتيجية وتشغيلية مرنة، واتخاذ قرارات إدارية ذكية ومستندة إلى الأدلة والحقائق الميدانية."
-              data-en="Supporting companies and organizations in developing flexible strategic and operational plans and making smart management decisions based on evidence and field facts.">
-            مساندة الشركات والمنظمات في بناء خطط استراتيجية وتشغيلية مرنة، واتخاذ قرارات إدارية ذكية ومستندة إلى الأدلة والحقائق الميدانية.
-          </li>
-          <li data-ar="تحسين الأداء المؤسسي من خلال هندسة الأنظمة الإدارية والمالية لاستدامة الأعمال وتطورها."
-              data-en="Improving institutional performance by engineering administrative and financial systems for sustainable business growth.">
-            تحسين الأداء المؤسسي من خلال هندسة الأنظمة الإدارية والمالية لاستدامة الأعمال وتطورها.
-          </li>
-          <li data-ar="تعزيز كفاءة إدارة المشاريع عبر تصميم نظم متابعة وتقييم وإدارة المخاطر وقياس الأثر."
-              data-en="Enhancing project management efficiency through monitoring, evaluation, risk management and impact measurement systems.">
-            تعزيز كفاءة إدارة المشاريع عبر تصميم نظم متابعة وتقييم وإدارة المخاطر وقياس الأثر.
-          </li>
-          <li data-ar="بناء شراكات تعاونية مع المؤسسات التعليمية والقطاعات الحكومية والأهلية والخاصة والدولية."
-              data-en="Building cooperative partnerships with educational institutions and government, civil, private and international sectors.">
-            بناء شراكات تعاونية مع المؤسسات التعليمية والقطاعات الحكومية والأهلية والخاصة والدولية.
-          </li>
-        </ul>
-      </div>
 
-    </div>
-  </section>
+ </div>
 
-  <!-- الخدمات -->
-  <section class="section" id="services">
-    <div class="container">
+</section>
 
-      <div class="section-title">
-        <span data-ar="خدماتنا" data-en="What we offer">خدماتنا</span>
-        <h2 data-ar="الخدمات المقدمة" data-en="Our Services">الخدمات المقدمة</h2>
-      </div>
 
-      <div class="cards two">
+<!-- ======================================
+     التعريف
+====================================== -->
 
-        <article class="service">
-          <div class="service-title">
-            <span>▥</span>
-            <h3 data-ar="خدمات التحليل الإحصائي" data-en="Statistical Analysis Services">خدمات التحليل الإحصائي</h3>
-          </div>
-          <div class="service-content">
-            <h4 data-ar="خدمات التحليل الإحصائي:" data-en="Statistical analysis services:">خدمات التحليل الإحصائي:</h4>
-            <p data-ar="لجميع التخصصات الإنسانية والعلمية.<br>باللغتين العربية والإنجليزية.<br>لمختلف الأدوات البحثية:"
-               data-en="For all humanities and scientific disciplines.<br>In Arabic and English.<br>For various research tools:">
-              لجميع التخصصات الإنسانية والعلمية.<br>باللغتين العربية والإنجليزية.<br>لمختلف الأدوات البحثية:
-            </p>
-            <p data-ar="استبيانات * مقابلات * ملاحظات * بيانات مالية * اختبارات * بطاقات تحليل مضمون * ..."
-               data-en="Questionnaires * Interviews * Observations * Financial data * Tests * Content analysis cards * ...">
-              استبيانات * مقابلات * ملاحظات * بيانات مالية * اختبارات * بطاقات تحليل مضمون * ...
-            </p>
-            <h4 data-ar="البرامج الإحصائية" data-en="Statistical software">البرامج الإحصائية</h4>
-            <div class="tags">SPSS · Amos · EViews · Stata · SmartPLS · Python · R · Minitab · NVivo · MAXQDA · Mathcad</div>
-          </div>
-        </article>
+<section class="section" id="about">
 
-        <article class="service">
-          <div class="service-title">
-            <span>▣</span>
-            <h3 data-ar="خدمات البحث العلمي" data-en="Scientific Research Services">خدمات البحث العلمي</h3>
-          </div>
-          <div class="service-content">
-            <h4 data-ar="التأسيس وصياغة الفكرة البحثية:" data-en="Research foundation and idea formulation:">التأسيس وصياغة الفكرة البحثية:</h4>
-            <p data-ar="صياغة مشكلة الدراسة.<br>إعداد الدراسات الاستكشافية.<br>إعداد الدراسات السابقة."
-               data-en="Formulating the research problem.<br>Preparing exploratory studies.<br>Preparing literature reviews.">
-              صياغة مشكلة الدراسة.<br>إعداد الدراسات الاستكشافية.<br>إعداد الدراسات السابقة.
-            </p>
-            <h4 data-ar="بناء وتصميم أدوات الدراسة:" data-en="Building and designing study tools:">بناء وتصميم أدوات الدراسة:</h4>
-            <p data-ar="تصميم أدوات الدراسة.<br>تصميم الاستبيانات الإلكترونية."
-               data-en="Designing study tools.<br>Designing electronic questionnaires.">
-              تصميم أدوات الدراسة.<br>تصميم الاستبيانات الإلكترونية.
-            </p>
-            <h4 data-ar="الكتابة والصياغة والترجمة الأكاديمية:" data-en="Academic writing, editing and translation:">الكتابة والصياغة والترجمة الأكاديمية:</h4>
-            <p data-ar="إعداد الأبحاث العلمية.<br>الكتابة والتنسيق.<br>إعادة الصياغة.<br>الترجمة.<br>التدقيق اللغوي."
-               data-en="Preparing scientific papers.<br>Writing and formatting.<br>Paraphrasing.<br>Translation.<br>Language proofreading.">
-              إعداد الأبحاث العلمية.<br>الكتابة والتنسيق.<br>إعادة الصياغة.<br>الترجمة.<br>التدقيق اللغوي.
-            </p>
-            <h4 data-ar="التفسير والمناقشة والعروض الختامية:" data-en="Interpretation, discussion and final presentations:">التفسير والمناقشة والعروض الختامية:</h4>
-            <p data-ar="التفسير والمناقشة.<br>تصميم عروض الباوربوينت."
-               data-en="Interpretation and discussion.<br>Designing PowerPoint presentations.">
-              التفسير والمناقشة.<br>تصميم عروض الباوربوينت.
-            </p>
-            <h4 data-ar="الاستشارات والتمكين المعرفي للباحثين:" data-en="Consulting and knowledge empowerment for researchers:">الاستشارات والتمكين المعرفي للباحثين:</h4>
-            <p data-ar="تقديم الاستشارات.<br>تنفيذ المحاضرات والدورات."
-               data-en="Providing consultations.<br>Delivering lectures and courses.">
-              تقديم الاستشارات.<br>تنفيذ المحاضرات والدورات.
-            </p>
-          </div>
-        </article>
+ <div class="container">
 
-        <article class="service">
-          <div class="service-title">
-            <span>▤</span>
-            <h3 data-ar="خدمات تطوير المؤسسات" data-en="Institutional Development Services">خدمات تطوير المؤسسات</h3>
-          </div>
-          <div class="service-content">
-            <h4 data-ar="التخطيط والتطوير الاستراتيجي:" data-en="Strategic planning and development:">التخطيط والتطوير الاستراتيجي:</h4>
-            <p data-ar="تقييم وتطوير المؤسسات.<br>إعداد دراسات الجدوى الاقتصادية.<br>إعداد الخطط الاستراتيجية والتشغيلية.<br>تصميم الأنظمة الإدارية والمالية."
-               data-en="Institutional assessment and development.<br>Preparing economic feasibility studies.<br>Preparing strategic and operational plans.<br>Designing administrative and financial systems.">
-              تقييم وتطوير المؤسسات.<br>إعداد دراسات الجدوى الاقتصادية.<br>إعداد الخطط الاستراتيجية والتشغيلية.<br>تصميم الأنظمة الإدارية والمالية.
-            </p>
-            <h4 data-ar="الحلول الاستشارية والتمويلية والهيكلة:" data-en="Consulting, financing and restructuring solutions:">الحلول الاستشارية والتمويلية والهيكلة:</h4>
-            <p data-ar="تقديم الاستشارات.<br>هيكلة المؤسسات.<br>إعداد مقترحات المشاريع.<br>التدقيق المالي."
-               data-en="Providing consultations.<br>Institutional restructuring.<br>Preparing project proposals.<br>Financial auditing.">
-              تقديم الاستشارات.<br>هيكلة المؤسسات.<br>إعداد مقترحات المشاريع.<br>التدقيق المالي.
-            </p>
-            <h4 data-ar="التدريب وبناء القدرات والدراسات الميدانية:" data-en="Training, capacity building and field studies:">التدريب وبناء القدرات والدراسات الميدانية:</h4>
-            <p data-ar="بناء القدرات.<br>إعداد الحقائب التدريبية.<br>تنفيذ المحاضرات والدورات.<br>تنظيم المؤتمرات والأيام الدراسية.<br>تنفيذ استطلاعات الرأي."
-               data-en="Capacity building.<br>Preparing training packages.<br>Delivering lectures and courses.<br>Organizing conferences and study days.<br>Conducting opinion polls.">
-              بناء القدرات.<br>إعداد الحقائب التدريبية.<br>تنفيذ المحاضرات والدورات.<br>تنظيم المؤتمرات والأيام الدراسية.<br>تنفيذ استطلاعات الرأي.
-            </p>
-          </div>
-        </article>
+  <div class="section-title">
 
-        <article class="service">
-          <div class="service-title">
-            <span>⚙</span>
-            <h3 data-ar="خدمات إدارة المشاريع" data-en="Project Management Services">خدمات إدارة المشاريع</h3>
-          </div>
-          <div class="service-content">
-            <h4 data-ar="التخطيط والتصميم الفني:" data-en="Technical planning and design:">التخطيط والتصميم الفني:</h4>
-            <p data-ar="إعداد مقترحات المشاريع.<br>تخطيط وتصميم المشاريع.<br>إعداد الموازنات التقديرية."
-               data-en="Preparing project proposals.<br>Project planning and design.<br>Preparing estimated budgets.">
-              إعداد مقترحات المشاريع.<br>تخطيط وتصميم المشاريع.<br>إعداد الموازنات التقديرية.
-            </p>
-            <h4 data-ar="التنفيذ والتشغيل وبناء القدرات:" data-en="Implementation, operation and capacity building:">التنفيذ والتشغيل وبناء القدرات:</h4>
-            <p data-ar="إدارة الموارد.<br>تدريب طواقم المشاريع.<br>بناء القدرات.<br>تقديم الاستشارات."
-               data-en="Resource management.<br>Training project teams.<br>Capacity building.<br>Providing consultations.">
-              إدارة الموارد.<br>تدريب طواقم المشاريع.<br>بناء القدرات.<br>تقديم الاستشارات.
-            </p>
-            <h4 data-ar="الحوكمة والجودة وتقييم الأثر:" data-en="Governance, quality and impact assessment:">الحوكمة والجودة وتقييم الأثر:</h4>
-            <p data-ar="المتابعة والتقييم.<br>إدارة المخاطر.<br>إعداد التقارير.<br>إعداد دراسات تقييم الأثر."
-               data-en="Monitoring and evaluation.<br>Risk management.<br>Preparing reports.<br>Preparing impact assessment studies.">
-              المتابعة والتقييم.<br>إدارة المخاطر.<br>إعداد التقارير.<br>إعداد دراسات تقييم الأثر.
-            </p>
-          </div>
-        </article>
+   <span data-ar="نبذة عنا" data-en="Who we are">نبذة عنا</span>
 
-      </div>
-    </div>
-  </section>
+   <h2 data-ar="التعريف" data-en="About">التعريف</h2>
 
-  <!-- الجهات ذات العلاقة -->
-  <section class="section alt">
-    <div class="container">
-      <div class="section-title">
-        <span data-ar="شركاؤنا" data-en="Our stakeholders">شركاؤنا</span>
-        <h2 data-ar="الجهات ذات العلاقة" data-en="Relevant Stakeholders">الجهات ذات العلاقة</h2>
-      </div>
+  </div>
 
-      <div class="cards two">
-        <article class="card">
-          <h3 data-ar="قطاع التعليم والبحث العلمي" data-en="Education and Scientific Research Sector">قطاع التعليم والبحث العلمي</h3>
-          <p data-ar="الباحثون والطلبة.<br>الأكاديميون وأعضاء الهيئات التدريسية.<br>الجامعات والكليات والمعاهد التعليمية.<br>مراكز البحث العلمي والدراسات."
-             data-en="Researchers and students.<br>Academics and teaching staff.<br>Universities, colleges and educational institutes.<br>Scientific research and study centers.">
-            الباحثون والطلبة.<br>الأكاديميون وأعضاء الهيئات التدريسية.<br>الجامعات والكليات والمعاهد التعليمية.<br>مراكز البحث العلمي والدراسات.
-          </p>
-        </article>
+  <article class="feature-card">
 
-        <article class="card">
-          <h3 data-ar="القطاع المؤسسي" data-en="Institutional Sector">القطاع المؤسسي</h3>
-          <p data-ar="المؤسسات الحكومية والوزارات.<br>المؤسسات الأهلية وغير الحكومية.<br>المؤسسات الدولية.<br>البنوك والمؤسسات المالية.<br>الشركات التجارية والقطاع الخاص."
-             data-en="Government institutions and ministries.<br>Civil and non-governmental institutions.<br>International institutions.<br>Banks and financial institutions.<br>Commercial companies and the private sector.">
-            المؤسسات الحكومية والوزارات.<br>المؤسسات الأهلية وغير الحكومية.<br>المؤسسات الدولية.<br>البنوك والمؤسسات المالية.<br>الشركات التجارية والقطاع الخاص.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
+   <p
+    data-ar="مؤسسة مهنية رائدة ومتخصصة في تقديم الحلول الإحصائية والبحثية والإدارية، تجمع بين العمق الأكاديمي والخبرة العملية، وتدعم الباحثين والمؤسسات والمشاريع في اتخاذ قرارات دقيقة وفعالة."
+    data-en="A leading professional institution specializing in statistical, research and administrative solutions. It combines academic depth with practical experience and supports researchers, institutions and projects in making accurate and effective decisions.">
 
-  <!-- الميزة التنافسية -->
-  <section class="section">
-    <div class="container">
-      <div class="section-title">
-        <span data-ar="ما يميزنا" data-en="Why NMSC">ما يميزنا</span>
-        <h2 data-ar="الميزة التنافسية" data-en="Competitive Advantage">الميزة التنافسية</h2>
-      </div>
+    مؤسسة مهنية رائدة ومتخصصة في تقديم الحلول الإحصائية والبحثية والإدارية، تجمع بين العمق الأكاديمي والخبرة العملية، وتدعم الباحثين والمؤسسات والمشاريع في اتخاذ قرارات دقيقة وفعالة.
 
-      <div class="cards six">
-        <div class="advantage" data-ar="خبرة تراكمية تمتد لـ 18 عاماً." data-en="18 years of accumulated experience.">خبرة تراكمية تمتد لـ 18 عاماً.</div>
-        <div class="advantage" data-ar="شراكة موحدة عبر خدمات متكاملة." data-en="A unified partnership through integrated services.">شراكة موحدة عبر خدمات متكاملة.</div>
-        <div class="advantage" data-ar="فريق عمل نوعي من التخصصات الدقيقة." data-en="A specialized team with precise expertise.">فريق عمل نوعي من التخصصات الدقيقة.</div>
-        <div class="advantage" data-ar="حلول مرنة ومتخصصة." data-en="Flexible and specialized solutions.">حلول مرنة ومتخصصة.</div>
-        <div class="advantage" data-ar="الالتزام الصارم بالجودة والسرية والمواعيد." data-en="Strict commitment to quality, confidentiality and deadlines.">الالتزام الصارم بالجودة والسرية والمواعيد.</div>
-        <div class="advantage" data-ar="مخرجات عملية قابلة للتطبيق الفوري." data-en="Practical outputs ready for immediate application.">مخرجات عملية قابلة للتطبيق الفوري.</div>
-      </div>
-    </div>
-  </section>
+   </p>
 
-  <!-- نموذج طلب الخدمة -->
-  <section class="section request-section" id="request">
-    <div class="container">
-      <div class="section-title">
-        <span data-ar="نحن في خدمتك" data-en="We are here to help">نحن في خدمتك</span>
-        <h2 data-ar="اطلب إحدى خدماتنا" data-en="Request a Service">اطلب إحدى خدماتنا</h2>
-      </div>
+  </article>
 
-      <form id="serviceRequestForm" class="request-form">
 
-        <p>
-          <label for="clientName" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
-          <input id="clientName" name="client_name" type="text" required
-            placeholder="أدخل اسمك الكامل"
-            data-placeholder-ar="أدخل اسمك الكامل"
-            data-placeholder-en="Enter your full name"
-            autocomplete="name">
-        </p>
+  <div class="cards three" id="vision">
 
-        <p>
-          <label for="clientPhone" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
-          <input id="clientPhone" name="phone" type="tel" required
-            placeholder="أدخل رقم الهاتف"
-            data-placeholder-ar="أدخل رقم الهاتف"
-            data-placeholder-en="Enter your phone number"
-            autocomplete="tel">
-        </p>
+   <article class="card">
 
-        <p>
-          <label for="clientEmail" data-ar="البريد الإلكتروني" data-en="Email Address">البريد الإلكتروني</label>
-          <input id="clientEmail" name="email" type="email"
-            placeholder="البريد الإلكتروني (اختياري)"
-            data-placeholder-ar="البريد الإلكتروني (اختياري)"
-            data-placeholder-en="Email address (optional)"
-            autocomplete="email">
-        </p>
+    <div class="icon">◎</div>
 
-        <p>
-          <label for="requestService" data-ar="الخدمة المطلوبة" data-en="Requested Service">الخدمة المطلوبة</label>
-          <select id="requestService" name="service" required>
-            <option value="">اختر الخدمة</option>
-            <option value="خدمات التحليل الإحصائي">خدمات التحليل الإحصائي</option>
-            <option value="خدمات البحث العلمي">خدمات البحث العلمي</option>
-            <option value="خدمات تطوير المؤسسات">خدمات تطوير المؤسسات</option>
-            <option value="خدمات إدارة المشاريع">خدمات إدارة المشاريع</option>
-            <option value="خدمة أخرى">خدمة أخرى</option>
-          </select>
-        </p>
+    <h3 data-ar="الرؤية" data-en="Vision">الرؤية</h3>
 
-        <p id="otherServiceBox" hidden>
-          <label for="otherService" data-ar="يرجى تحديد الخدمة الأخرى" data-en="Please specify the other service">يرجى تحديد الخدمة الأخرى</label>
-          <input id="otherService" name="other_service" type="text"
-            placeholder="اكتب اسم الخدمة التي تحتاجها"
-            data-placeholder-ar="اكتب اسم الخدمة التي تحتاجها"
-            data-placeholder-en="Enter the service you need">
-        </p>
+    <p
+     data-ar="أن نكون المرجع الأول والشريك الموثوق محلياً وإقليمياً في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع."
+     data-en="To be the first reference and trusted partner locally and regionally in statistical analysis, scientific research, institutional development and project management.">
 
-        <p>
-          <label for="requestDetails" data-ar="تفاصيل الطلب" data-en="Request Details">تفاصيل الطلب</label>
-          <textarea id="requestDetails" name="details" rows="5"
-            placeholder="اكتب تفاصيل طلبك هنا"
-            data-placeholder-ar="اكتب تفاصيل طلبك هنا"
-            data-placeholder-en="Write your request details here"></textarea>
-        </p>
+     أن نكون المرجع الأول والشريك الموثوق محلياً وإقليمياً في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع.
 
-        <button class="btn submit-btn" type="submit"
-          data-ar="إرسال الطلب عبر واتساب" data-en="Send Request via WhatsApp">
-          إرسال الطلب عبر واتساب
-        </button>
+    </p>
 
-        <p id="requestMessage" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+   </article>
 
-  <!-- التواصل -->
-  <section class="contact" id="contact">
-    <div class="container contact-inner">
-      <div class="contact-content">
 
-        <div class="contact-heading">
-          <span class="contact-eyebrow" data-ar="نحن أقرب إليك" data-en="We are close to you">نحن أقرب إليك</span>
-          <h2 data-ar="لنتواصل معاً" data-en="Let's Connect">لنتواصل معاً</h2>
-          <p
-            data-ar="نسعد بتواصلكم معنا، وندعوكم لمتابعة صفحاتنا للاطلاع على أحدث أخبارنا وخدماتنا."
-            data-en="We are delighted to connect with you. Follow our pages for the latest news and services.">
-            نسعد بتواصلكم معنا، وندعوكم لمتابعة صفحاتنا للاطلاع على أحدث أخبارنا وخدماتنا.
-          </p>
-        </div>
+   <article class="card">
 
-        <div class="contact-links footer-social">
-          <a href="https://wa.me/970599811074" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب">
-            <i class="fa-brands fa-whatsapp"></i>
-          </a>
-          <a href="https://whatsapp.com/channel/0029VbDra6kJ3jv3dAs65N3M" target="_blank" rel="noopener noreferrer" aria-label="قناة واتساب" title="قناة واتساب">
-            <i class="fa-solid fa-bullhorn"></i>
-          </a>
-          <a href="https://n9.cl/v5u5j" target="_blank" rel="noopener noreferrer" aria-label="تلجرام" title="تلجرام">
-            <i class="fa-brands fa-telegram"></i>
-          </a>
-          <a href="https://www.facebook.com/ncsrs" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
-            <i class="fa-brands fa-facebook"></i>
-          </a>
-          <a href="https://www.instagram.com/nibras_al_maarifa" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" title="إنستغرام">
-            <i class="fa-brands fa-instagram"></i>
-          </a>
-        </div>
+    <div class="icon">✉</div>
 
-      </div>
-    </div>
-  </section>
+    <h3 data-ar="الرسالة" data-en="Mission">الرسالة</h3>
 
-  <!-- البانر الختامي -->
-  <section class="closing-banner">
-    <div class="closing-pattern"></div>
-    <div class="container closing-content">
+    <p
+     data-ar="تقديم خدمات إحصائية وبحثية وإدارية عالية الجودة، ترتكز على الدقة العلمية والابتكار المنهجي، وتسهم في تطوير المعرفة الأكاديمية ورفع كفاءة المؤسسات والمشاريع واستدامتها."
+     data-en="Providing high-quality statistical, research and administrative services based on scientific accuracy and methodological innovation, contributing to academic knowledge and improving the efficiency and sustainability of institutions and projects.">
 
-      <div class="closing-logo-wrap">
-        <img src="assets/logo.webp" alt="شعار نبراس المعرفة">
-      </div>
+     تقديم خدمات إحصائية وبحثية وإدارية عالية الجودة، ترتكز على الدقة العلمية والابتكار المنهجي، وتسهم في تطوير المعرفة الأكاديمية ورفع كفاءة المؤسسات والمشاريع واستدامتها.
 
-      <div class="closing-copy">
-        <p class="closing-latin">NIBRAS AL-MAARIFA · NMSC</p>
-        <h2 data-ar="نبراس المعرفة للدراسات والاستشارات"
-            data-en="Nibras Al-Maarifa for Studies and Consulting">
-          نبراس المعرفة للدراسات والاستشارات
-        </h2>
-        <p class="closing-tagline"
-          data-ar="مستشارك في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع"
-          data-en="Your consultant in statistical analysis, scientific research, institutional development and project management">
-          مستشارك في التحليل الإحصائي والبحث العلمي وتطوير المؤسسات وإدارة المشاريع
-        </p>
-        <div class="closing-rule"></div>
-        <p class="closing-experience"
-          data-ar="حلول إحصائية وبحثية وإدارية متكاملة – خبرة 18 عاماً"
-          data-en="Integrated statistical, research and administrative solutions – 18 years of experience">
-          حلول إحصائية وبحثية وإدارية متكاملة – خبرة 18 عاماً
-        </p>
-        <a class="btn closing-btn" href="#request"
-          data-ar="ابدأ طلبك الآن" data-en="Start your request">
-          ابدأ طلبك الآن
-        </a>
-      </div>
+    </p>
+
+   </article>
+
+
+   <article class="card">
+
+    <div class="icon">◇</div>
+
+    <h3 data-ar="القيم" data-en="Values">القيم</h3>
+
+    <ul>
+
+     <li data-ar="الموثوقية." data-en="Reliability.">الموثوقية.</li>
+
+     <li data-ar="الدقة وتجويد المخرجات." data-en="Accuracy and quality of outputs.">الدقة وتجويد المخرجات.</li>
+
+     <li data-ar="الاحترافية والتخصص الدقيق." data-en="Professionalism and specialization.">الاحترافية والتخصص الدقيق.</li>
+
+     <li data-ar="الشفافية والشراكة." data-en="Transparency and partnership.">الشفافية والشراكة.</li>
+
+     <li data-ar="التميز والابتكار." data-en="Excellence and innovation.">التميز والابتكار.</li>
+
+     <li data-ar="الالتزام والمسؤولية." data-en="Commitment and responsibility.">الالتزام والمسؤولية.</li>
+
+    </ul>
+
+   </article>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ======================================
+     الأهداف
+====================================== -->
+
+<section class="section alt" id="goals">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <span data-ar="نحو أثر أفضل" data-en="Towards greater impact">نحو أثر أفضل</span>
+
+   <h2 data-ar="الأهداف" data-en="Goals">الأهداف</h2>
+
+  </div>
+
+
+  <div class="panel">
+
+   <ul class="check-list">
+
+    <li
+     data-ar="تمكين الباحثين والطلبة من إنتاج أبحاث علمية محكمة توافق المعايير الأكاديمية العالمية."
+     data-en="Empowering researchers and students to produce peer-reviewed scientific research that meets international academic standards.">
+
+     تمكين الباحثين والطلبة من إنتاج أبحاث علمية محكمة توافق المعايير الأكاديمية العالمية.
+
+    </li>
+
+    <li
+     data-ar="الارتقاء بمنظومة التحليل الإحصائي لتقديم قراءات دقيقة تدعم صناعة القرار."
+     data-en="Advancing statistical analysis systems to provide accurate insights that support decision-making.">
+
+     الارتقاء بمنظومة التحليل الإحصائي لتقديم قراءات دقيقة تدعم صناعة القرار.
+
+    </li>
+
+    <li
+     data-ar="مساندة الشركات والمنظمات في بناء خطط استراتيجية وتشغيلية مرنة، واتخاذ قرارات إدارية ذكية ومستندة إلى الأدلة والحقائق الميدانية."
+     data-en="Supporting companies and organizations in developing flexible strategic and operational plans and making smart management decisions based on evidence and field facts.">
+
+     مساندة الشركات والمنظمات في بناء خطط استراتيجية وتشغيلية مرنة، واتخاذ قرارات إدارية ذكية ومستندة إلى الأدلة والحقائق الميدانية.
+
+    </li>
+
+    <li
+     data-ar="تحسين الأداء المؤسسي من خلال هندسة الأنظمة الإدارية والمالية لاستدامة الأعمال وتطورها."
+     data-en="Improving institutional performance by engineering administrative and financial systems for sustainable business growth.">
+
+     تحسين الأداء المؤسسي من خلال هندسة الأنظمة الإدارية والمالية لاستدامة الأعمال وتطورها.
+
+    </li>
+
+    <li
+     data-ar="تعزيز كفاءة إدارة المشاريع عبر تصميم نظم متابعة وتقييم وإدارة المخاطر وقياس الأثر."
+     data-en="Enhancing project management efficiency through monitoring, evaluation, risk management and impact measurement systems.">
+
+     تعزيز كفاءة إدارة المشاريع عبر تصميم نظم متابعة وتقييم وإدارة المخاطر وقياس الأثر.
+
+    </li>
+
+    <li
+     data-ar="بناء شراكات تعاونية مع المؤسسات التعليمية والقطاعات الحكومية والأهلية والخاصة والدولية."
+     data-en="Building cooperative partnerships with educational institutions and government, civil, private and international sectors.">
+
+     بناء شراكات تعاونية مع المؤسسات التعليمية والقطاعات الحكومية والأهلية والخاصة والدولية.
+
+    </li>
+
+   </ul>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ======================================
+     الخدمات المقدمة
+====================================== -->
+
+<section class="section" id="services">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <span data-ar="خدماتنا" data-en="What we offer">خدماتنا</span>
+
+   <h2 data-ar="الخدمات المقدمة" data-en="Our Services">الخدمات المقدمة</h2>
+
+  </div>
+
+
+  <div class="cards two">
+
+
+   <!-- التحليل الإحصائي -->
+
+   <article class="service">
+
+    <div class="service-title">
+
+     <span>▥</span>
+
+     <h3 data-ar="خدمات التحليل الإحصائي" data-en="Statistical Analysis Services">خدمات التحليل الإحصائي</h3>
 
     </div>
-  </section>
+
+    <div class="service-content">
+
+     <h4 data-ar="خدمات التحليل الإحصائي:" data-en="Statistical analysis services:">خدمات التحليل الإحصائي:</h4>
+
+     <p
+      data-ar="لجميع التخصصات الإنسانية والعلمية.<br>باللغتين العربية والإنجليزية.<br>لمختلف الأدوات البحثية:"
+      data-en="For all humanities and scientific disciplines.<br>In Arabic and English.<br>For various research tools:">
+
+      لجميع التخصصات الإنسانية والعلمية.<br>
+      باللغتين العربية والإنجليزية.<br>
+      لمختلف الأدوات البحثية:
+
+     </p>
+
+     <p
+      data-ar="استبيانات * مقابلات * ملاحظات * بيانات مالية * اختبارات * بطاقات تحليل مضمون * ..."
+      data-en="Questionnaires * Interviews * Observations * Financial data * Tests * Content analysis cards * ...">
+
+      استبيانات * مقابلات * ملاحظات * بيانات مالية * اختبارات * بطاقات تحليل مضمون * ...
+
+     </p>
+
+     <h4 data-ar="البرامج الإحصائية" data-en="Statistical software">البرامج الإحصائية</h4>
+
+     <div class="tags">
+
+      SPSS · Amos · EViews · Stata · SmartPLS · Python · R · Minitab · NVivo · MAXQDA · Mathcad
+
+     </div>
+
+    </div>
+
+   </article>
+
+
+   <!-- البحث العلمي -->
+
+   <article class="service">
+
+    <div class="service-title">
+
+     <span>▣</span>
+
+     <h3 data-ar="خدمات البحث العلمي" data-en="Scientific Research Services">خدمات البحث العلمي</h3>
+
+    </div>
+
+    <div class="service-content">
+
+     <h4 data-ar="التأسيس وصياغة الفكرة البحثية:" data-en="Research foundation and idea formulation:">التأسيس وصياغة الفكرة البحثية:</h4>
+
+     <p
+      data-ar="صياغة مشكلة الدراسة.<br>إعداد الدراسات الاستكشافية.<br>إعداد الدراسات السابقة."
+      data-en="Formulating the research problem.<br>Preparing exploratory studies.<br>Preparing literature reviews.">
+
+      صياغة مشكلة الدراسة.<br>
+      إعداد الدراسات الاستكشافية.<br>
+      إعداد الدراسات السابقة.
+
+     </p>
+
+     <h4 data-ar="بناء وتصميم أدوات الدراسة:" data-en="Building and designing study tools:">بناء وتصميم أدوات الدراسة:</h4>
+
+     <p
+      data-ar="تصميم أدوات الدراسة.<br>تصميم الاستبيانات الإلكترونية."
+      data-en="Designing study tools.<br>Designing electronic questionnaires.">
+
+      تصميم أدوات الدراسة.<br>
+      تصميم الاستبيانات الإلكترونية.
+
+     </p>
+
+     <h4 data-ar="الكتابة والصياغة والترجمة الأكاديمية:" data-en="Academic writing, editing and translation:">الكتابة والصياغة والترجمة الأكاديمية:</h4>
+
+     <p
+      data-ar="إعداد الأبحاث العلمية.<br>الكتابة والتنسيق.<br>إعادة الصياغة.<br>الترجمة.<br>التدقيق اللغوي."
+      data-en="Preparing scientific papers.<br>Writing and formatting.<br>Paraphrasing.<br>Translation.<br>Language proofreading.">
+
+      إعداد الأبحاث العلمية.<br>
+      الكتابة والتنسيق.<br>
+      إعادة الصياغة.<br>
+      الترجمة.<br>
+      التدقيق اللغوي.
+
+     </p>
+
+     <h4 data-ar="التفسير والمناقشة والعروض الختامية:" data-en="Interpretation, discussion and final presentations:">التفسير والمناقشة والعروض الختامية:</h4>
+
+     <p
+      data-ar="التفسير والمناقشة.<br>تصميم عروض الباوربوينت."
+      data-en="Interpretation and discussion.<br>Designing PowerPoint presentations.">
+
+      التفسير والمناقشة.<br>
+      تصميم عروض الباوربوينت.
+
+     </p>
+
+     <h4 data-ar="الاستشارات والتمكين المعرفي للباحثين:" data-en="Consulting and knowledge empowerment for researchers:">الاستشارات والتمكين المعرفي للباحثين:</h4>
+
+     <p
+      data-ar="تقديم الاستشارات.<br>تنفيذ المحاضرات والدورات."
+      data-en="Providing consultations.<br>Delivering lectures and courses.">
+
+      تقديم الاستشارات.<br>
+      تنفيذ المحاضرات والدورات.
+
+     </p>
+
+    </div>
+
+   </article>
+
+
+   <!-- تطوير المؤسسات -->
+
+   <article class="service">
+
+    <div class="service-title">
+
+     <span>▤</span>
+
+     <h3 data-ar="خدمات تطوير المؤسسات" data-en="Institutional Development Services">خدمات تطوير المؤسسات</h3>
+
+    </div>
+
+    <div class="service-content">
+
+     <h4 data-ar="التخطيط والتطوير الاستراتيجي:" data-en="Strategic planning and development:">التخطيط والتطوير الاستراتيجي:</h4>
+
+     <p
+      data-ar="تقييم وتطوير المؤسسات.<br>إعداد دراسات الجدوى الاقتصادية.<br>إعداد الخطط الاستراتيجية والتشغيلية.<br>تصميم الأنظمة الإدارية والمالية."
+      data-en="Institutional assessment and development.<br>Preparing economic feasibility studies.<br>Preparing strategic and operational plans.<br>Designing administrative and financial systems.">
+
+      تقييم وتطوير المؤسسات.<br>
+      إعداد دراسات الجدوى الاقتصادية.<br>
+      إعداد الخطط الاستراتيجية والتشغيلية.<br>
+      تصميم الأنظمة الإدارية والمالية.
+
+     </p>
+
+     <h4 data-ar="الحلول الاستشارية والتمويلية والهيكلة:" data-en="Consulting, financing and restructuring solutions:">الحلول الاستشارية والتمويلية والهيكلة:</h4>
+
+     <p
+      data-ar="تقديم الاستشارات.<br>هيكلة المؤسسات.<br>إعداد مقترحات المشاريع.<br>التدقيق المالي."
+      data-en="Providing consultations.<br>Institutional restructuring.<br>Preparing project proposals.<br>Financial auditing.">
+
+      تقديم الاستشارات.<br>
+      هيكلة المؤسسات.<br>
+      إعداد مقترحات المشاريع.<br>
+      التدقيق المالي.
+
+     </p>
+
+     <h4 data-ar="التدريب وبناء القدرات والدراسات الميدانية:" data-en="Training, capacity building and field studies:">التدريب وبناء القدرات والدراسات الميدانية:</h4>
+
+     <p
+      data-ar="بناء القدرات.<br>إعداد الحقائب التدريبية.<br>تنفيذ المحاضرات والدورات.<br>تنظيم المؤتمرات والأيام الدراسية.<br>تنفيذ استطلاعات الرأي."
+      data-en="Capacity building.<br>Preparing training packages.<br>Delivering lectures and courses.<br>Organizing conferences and study days.<br>Conducting opinion polls.">
+
+      بناء القدرات.<br>
+      إعداد الحقائب التدريبية.<br>
+      تنفيذ المحاضرات والدورات.<br>
+      تنظيم المؤتمرات والأيام الدراسية.<br>
+      تنفيذ استطلاعات الرأي.
+
+     </p>
+
+    </div>
+
+   </article>
+
+
+   <!-- إدارة المشاريع -->
+
+   <article class="service">
+
+    <div class="service-title">
+
+     <span>⚙</span>
+
+     <h3 data-ar="خدمات إدارة المشاريع" data-en="Project Management Services">خدمات إدارة المشاريع</h3>
+
+    </div>
+
+    <div class="service-content">
+
+     <h4 data-ar="التخطيط والتصميم الفني:" data-en="Technical planning and design:">التخطيط والتصميم الفني:</h4>
+
+     <p
+      data-ar="إعداد مقترحات المشاريع.<br>تخطيط وتصميم المشاريع.<br>إعداد الموازنات التقديرية."
+      data-en="Preparing project proposals.<br>Project planning and design.<br>Preparing estimated budgets.">
+
+      إعداد مقترحات المشاريع.<br>
+      تخطيط وتصميم المشاريع.<br>
+      إعداد الموازنات التقديرية.
+
+     </p>
+
+     <h4 data-ar="التنفيذ والتشغيل وبناء القدرات:" data-en="Implementation, operation and capacity building:">التنفيذ والتشغيل وبناء القدرات:</h4>
+
+     <p
+      data-ar="إدارة الموارد.<br>تدريب طواقم المشاريع.<br>بناء القدرات.<br>تقديم الاستشارات."
+      data-en="Resource management.<br>Training project teams.<br>Capacity building.<br>Providing consultations.">
+
+      إدارة الموارد.<br>
+      تدريب طواقم المشاريع.<br>
+      بناء القدرات.<br>
+      تقديم الاستشارات.
+
+     </p>
+
+     <h4 data-ar="الحوكمة والجودة وتقييم الأثر:" data-en="Governance, quality and impact assessment:">الحوكمة والجودة وتقييم الأثر:</h4>
+
+     <p
+      data-ar="المتابعة والتقييم.<br>إدارة المخاطر.<br>إعداد التقارير.<br>إعداد دراسات تقييم الأثر."
+      data-en="Monitoring and evaluation.<br>Risk management.<br>Preparing reports.<br>Preparing impact assessment studies.">
+
+      المتابعة والتقييم.<br>
+      إدارة المخاطر.<br>
+      إعداد التقارير.<br>
+      إعداد دراسات تقييم الأثر.
+
+     </p>
+
+    </div>
+
+   </article>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ======================================
+     الجهات ذات العلاقة
+====================================== -->
+
+<section class="section alt">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <span data-ar="شركاؤنا" data-en="Our stakeholders">شركاؤنا</span>
+
+   <h2 data-ar="الجهات ذات العلاقة" data-en="Relevant Stakeholders">الجهات ذات العلاقة</h2>
+
+  </div>
+
+
+  <div class="cards two">
+
+   <article class="card">
+
+    <h3 data-ar="قطاع التعليم والبحث العلمي" data-en="Education and Scientific Research Sector">قطاع التعليم والبحث العلمي</h3>
+
+    <p
+     data-ar="الباحثون والطلبة.<br>الأكاديميون وأعضاء الهيئات التدريسية.<br>الجامعات والكليات والمعاهد التعليمية.<br>مراكز البحث العلمي والدراسات."
+     data-en="Researchers and students.<br>Academics and teaching staff.<br>Universities, colleges and educational institutes.<br>Scientific research and study centers.">
+
+     الباحثون والطلبة.<br>
+     الأكاديميون وأعضاء الهيئات التدريسية.<br>
+     الجامعات والكليات والمعاهد التعليمية.<br>
+     مراكز البحث العلمي والدراسات.
+
+    </p>
+
+   </article>
+
+
+   <article class="card">
+
+    <h3 data-ar="القطاع المؤسسي" data-en="Institutional Sector">القطاع المؤسسي</h3>
+
+    <p
+     data-ar="المؤسسات الحكومية والوزارات.<br>المؤسسات الأهلية وغير الحكومية.<br>المؤسسات الدولية.<br>البنوك والمؤسسات المالية.<br>الشركات التجارية والقطاع الخاص."
+     data-en="Government institutions and ministries.<br>Civil and non-governmental institutions.<br>International institutions.<br>Banks and financial institutions.<br>Commercial companies and the private sector.">
+
+     المؤسسات الحكومية والوزارات.<br>
+     المؤسسات الأهلية وغير الحكومية.<br>
+     المؤسسات الدولية.<br>
+     البنوك والمؤسسات المالية.<br>
+     الشركات التجارية والقطاع الخاص.
+
+    </p>
+
+   </article>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ======================================
+     الميزة التنافسية
+====================================== -->
+
+<section class="section">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <span data-ar="ما يميزنا" data-en="Why NMSC">ما يميزنا</span>
+
+   <h2 data-ar="الميزة التنافسية" data-en="Competitive Advantage">الميزة التنافسية</h2>
+
+  </div>
+
+
+  <div class="cards six">
+
+   <div
+    class="advantage"
+    data-ar="خبرة تراكمية تمتد لـ 18 عاماً."
+    data-en="18 years of accumulated experience.">
+
+    خبرة تراكمية تمتد لـ 18 عاماً.
+
+   </div>
+
+   <div
+    class="advantage"
+    data-ar="شراكة موحدة عبر خدمات متكاملة."
+    data-en="A unified partnership through integrated services.">
+
+    شراكة موحدة عبر خدمات متكاملة.
+
+   </div>
+
+   <div
+    class="advantage"
+    data-ar="فريق عمل نوعي من التخصصات الدقيقة."
+    data-en="A specialized team with precise expertise.">
+
+    فريق عمل نوعي من التخصصات الدقيقة.
+
+   </div>
+
+   <div
+    class="advantage"
+    data-ar="حلول مرنة ومتخصصة."
+    data-en="Flexible and specialized solutions.">
+
+    حلول مرنة ومتخصصة.
+
+   </div>
+
+   <div
+    class="advantage"
+    data-ar="الالتزام صارم بالجودة والسرية والمواعيد."
+    data-en="Strict commitment to quality, confidentiality and deadlines.">
+
+    الالتزام صارم بالجودة والسرية والمواعيد.
+
+   </div>
+
+   <div
+    class="advantage"
+    data-ar="مخرجات عملية قابلة للتطبيق الفوري."
+    data-en="Practical outputs ready for immediate application.">
+
+    مخرجات عملية قابلة للتطبيق الفوري.
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ======================================
+     نموذج طلب الخدمة
+====================================== -->
+
+<section class="section" id="request">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <span data-ar="نحن في خدمتك" data-en="We are here to help">نحن في خدمتك</span>
+
+   <h2 data-ar="اطلب إحدى خدماتنا" data-en="Request a Service">اطلب إحدى خدماتنا</h2>
+
+  </div>
+
+
+  <form id="serviceRequestForm" class="feature-card">
+
+   <!-- الاسم -->
+
+   <p>
+
+    <label for="clientName"
+     data-ar="الاسم الكامل"
+     data-en="Full Name">
+
+     الاسم الكامل
+
+    </label>
+
+    <input
+     id="clientName"
+     name="client_name"
+     type="text"
+     required
+     placeholder="أدخل اسمك الكامل"
+     autocomplete="name">
+
+   </p>
+
+
+   <!-- الهاتف -->
+
+   <p>
+
+    <label for="clientPhone"
+     data-ar="رقم الهاتف"
+     data-en="Phone Number">
+
+     رقم الهاتف
+
+    </label>
+
+    <input
+     id="clientPhone"
+     name="phone"
+     type="tel"
+     required
+     placeholder="أدخل رقم الهاتف"
+     autocomplete="tel">
+
+   </p>
+
+
+   <!-- البريد الإلكتروني -->
+
+   <p>
+
+    <label for="clientEmail"
+     data-ar="البريد الإلكتروني"
+     data-en="Email Address">
+
+     البريد الإلكتروني
+
+    </label>
+
+    <input
+     id="clientEmail"
+     name="email"
+     type="email"
+     placeholder="البريد الإلكتروني (اختياري)"
+     autocomplete="email">
+
+   </p>
+
+
+   <!-- الخدمة المطلوبة -->
+
+   <p>
+
+    <label for="requestService"
+     data-ar="الخدمة المطلوبة"
+     data-en="Requested Service">
+
+     الخدمة المطلوبة
+
+    </label>
+
+    <select id="requestService" name="service" required>
+
+     <option value="">اختر الخدمة</option>
+
+     <option value="خدمات التحليل الإحصائي">
+      خدمات التحليل الإحصائي
+     </option>
+
+     <option value="خدمات البحث العلمي">
+      خدمات البحث العلمي
+     </option>
+
+     <option value="خدمات تطوير المؤسسات">
+      خدمات تطوير المؤسسات
+     </option>
+
+     <option value="خدمات إدارة المشاريع">
+      خدمات إدارة المشاريع
+     </option>
+
+     <option value="خدمة أخرى">
+      خدمة أخرى
+     </option>
+
+    </select>
+
+   </p>
+
+
+   <!-- حقل الخدمة الأخرى -->
+
+   <p id="otherServiceBox" hidden>
+
+    <label for="otherService"
+     data-ar="يرجى تحديد الخدمة الأخرى"
+     data-en="Please specify the other service">
+
+     يرجى تحديد الخدمة الأخرى
+
+    </label>
+
+    <input
+     id="otherService"
+     name="other_service"
+     type="text"
+     placeholder="اكتب اسم الخدمة التي تحتاجها">
+
+   </p>
+
+
+   <!-- تفاصيل الطلب -->
+
+   <p>
+
+    <label for="requestDetails"
+     data-ar="تفاصيل الطلب"
+     data-en="Request Details">
+
+     تفاصيل الطلب
+
+    </label>
+
+    <textarea
+     id="requestDetails"
+     name="details"
+     rows="5"
+     placeholder="اكتب تفاصيل طلبك هنا"></textarea>
+
+   </p>
+
+
+   <!-- زر الإرسال -->
+
+   <button
+    class="btn gold"
+    type="submit"
+    data-ar="إرسال الطلب عبر واتساب"
+    data-en="Send Request via WhatsApp">
+
+    إرسال الطلب عبر واتساب
+
+   </button>
+
+
+   <!-- رسالة الحالة -->
+
+   <p id="requestMessage" role="status" aria-live="polite"></p>
+
+  </form>
+
+ </div>
+
+</section>
+
+
+<!-- ======================================
+     التواصل
+====================================== -->
+
+<section class="contact" id="contact">
+
+ <div class="container contact-inner">
+
+  <div>
+
+   
+<div class="contact-heading">
+
+    <h2 data-ar="لنتواصل معاً" data-en="Let's Connect">
+        لنتواصل معاً
+    </h2>
+
+    <p
+        data-ar="نسعد بتواصلكم معنا، وندعوكم لمتابعة صفحاتنا للاطلاع على أحدث أخبارنا وخدماتنا."
+        data-en="We are delighted to connect with you. Follow our pages for the latest news and services.">
+
+        نسعد بتواصلكم معنا، وندعوكم لمتابعة صفحاتنا للاطلاع على أحدث أخبارنا وخدماتنا.
+
+    </p>
+
+</div>
+
+
+ 
+<div class="contact-links footer-social">
+
+    <a href="https://wa.me/970599811074" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <a href="https://whatsapp.com/channel/0029VbDra6kJ3jv3dAs65N3M" target="_blank" rel="noopener noreferrer" aria-label="قناة واتساب" title="قناة واتساب">
+        <i class="fa-solid fa-bullhorn"></i>
+    </a>
+
+    <a href="https://n9.cl/v5u5j" target="_blank" rel="noopener noreferrer" aria-label="تلجرام" title="تلجرام">
+        <i class="fa-brands fa-telegram"></i>
+    </a>
+
+    <a href="https://www.facebook.com/ncsrs" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+
+    <a href="https://www.instagram.com/nibras_al_maarifa" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" title="إنستغرام">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+</div>
+
+ </div>
+
+</section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="container footer">
-    <div class="footer-brand">
-      <img src="assets/logo.webp" alt="شعار نبراس المعرفة">
-      <span data-ar="نبراس المعرفة للدراسات والاستشارات (NMSC)"
-            data-en="Nibras Al-Maarifa for Studies and Consulting (NMSC)">
-        نبراس المعرفة للدراسات والاستشارات (NMSC)
-      </span>
-    </div>
-    <small>© <span id="year">2027</span> NMSC</small>
-  </div>
+
+<!-- ======================================
+     تذييل الموقع
+====================================== -->
+
+<footer>
+
+ <div class="container footer">
+
+  <img src="assets/logo.webp" alt="شعار نبراس المعرفة">
+
+  <span
+   data-ar="نبراس المعرفة للدراسات والاستشارات (NMSC)"
+   data-en="Nibras Al-Maarifa for Studies and Consulting (NMSC)">
+
+   نبراس المعرفة للدراسات والاستشارات (NMSC)
+
+  </span>
+
+ </a>
+
+
+  <small>© 2027 NMSC</small>
+
+ </div>
+
 </footer>
 
+
+<!-- ======================================
+     ملف وظائف الموقع
+====================================== -->
+
 <script src="script.js"></script>
+
 </body>
 </html>
