@@ -1,3 +1,4 @@
+
 // ==========================================
 // NMSC - Main Website Script
 // ==========================================
@@ -8,7 +9,10 @@ const langBtn = document.getElementById("langBtn");
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("navLinks");
 
+// ==========================================
 // اللغة والثيم
+// ==========================================
+
 function setTheme(mode) {
     body.classList.toggle("dark", mode === "dark");
 
@@ -32,10 +36,7 @@ function setLanguage(lang) {
     }
 
     localStorage.setItem("nmsc-language", lang);
-
-    loadServices();
-    loadArticles();
-    loadProjects();
+    updateServiceOptions(lang);
 }
 
 if (themeBtn) {
@@ -62,6 +63,10 @@ if (menuBtn && nav) {
     });
 }
 
+// ==========================================
+// تهيئة الموقع
+// ==========================================
+
 setTheme(localStorage.getItem("nmsc-theme") || "light");
 
 const savedLanguage = localStorage.getItem("nmsc-language") || "ar";
@@ -77,351 +82,203 @@ if (langBtn) {
     langBtn.textContent = savedLanguage === "ar" ? "EN" : "ع";
 }
 
+// السنة
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+    yearElement.textContent = "2027";
 }
 
 // ==========================================
-// الاتصال بقاعدة البيانات
+// قائمة الخدمات
 // ==========================================
 
-function getDatabase() {
-    if (!window.db) {
-        console.error("Supabase connection is not available.");
-        return null;
+const servicesList = [
+    {
+        value: "خدمات التحليل الإحصائي",
+        ar: "خدمات التحليل الإحصائي",
+        en: "Statistical Analysis Services"
+    },
+    {
+        value: "خدمات البحث العلمي",
+        ar: "خدمات البحث العلمي",
+        en: "Scientific Research Services"
+    },
+    {
+        value: "خدمات تطوير المؤسسات",
+        ar: "خدمات تطوير المؤسسات",
+        en: "Institutional Development Services"
+    },
+    {
+        value: "خدمات إدارة المشاريع",
+        ar: "خدمات إدارة المشاريع",
+        en: "Project Management Services"
+    },
+    {
+        value: "خدمة أخرى",
+        ar: "خدمة أخرى",
+        en: "Other Service"
     }
+];
 
-    return window.db;
-}
-
-function currentLanguage() {
-    return document.documentElement.lang || "ar";
-}
-
-// ==========================================
-// الخدمات
-// ==========================================
-
-async function loadServices() {
-    const container = document.getElementById("dynamicServices");
-
-    if (!container) return;
-
-    const db = getDatabase();
-
-    if (!db) {
-        container.textContent = "تعذر الاتصال بقاعدة البيانات.";
-        return;
-    }
-
-    container.innerHTML = "<p>جاري تحميل الخدمات...</p>";
-
-    const { data, error } = await db
-        .from("services")
-        .select("*")
-        .eq("is_active", true)
-        .order("sort_order", { ascending: true });
-
-    if (error) {
-        console.error("Services error:", error);
-        container.textContent = "تعذر تحميل الخدمات حالياً.";
-        return;
-    }
-
-    container.innerHTML = "";
-
-    if (!data || data.length === 0) {
-        container.textContent = "لا توجد خدمات متاحة حالياً.";
-        return;
-    }
-
-    const lang = currentLanguage();
-
-    data.forEach(service => {
-        const card = document.createElement("article");
-        card.className = "card dynamic-card";
-
-        const icon = document.createElement("div");
-        icon.className = "icon";
-        icon.textContent = service.icon || "💼";
-
-        const title = document.createElement("h3");
-        title.textContent =
-            lang === "en" && service.title_en
-                ? service.title_en
-                : service.title_ar;
-
-        const description = document.createElement("p");
-        description.textContent =
-            lang === "en" && service.description_en
-                ? service.description_en
-                : service.description_ar || "";
-
-        card.append(icon, title, description);
-        container.appendChild(card);
-    });
-
-    updateServiceSelect(data);
-}
-
-// ==========================================
-// قائمة الخدمات في نموذج الطلب
-// ==========================================
-
-function updateServiceSelect(services) {
+function updateServiceOptions(lang) {
     const select = document.getElementById("requestService");
 
     if (!select) return;
 
-    const lang = currentLanguage();
+    const selectedValue = select.value;
 
     select.innerHTML = "";
 
-    const firstOption = document.createElement("option");
-    firstOption.value = "";
-    firstOption.textContent =
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent =
         lang === "en" ? "Choose a service" : "اختر الخدمة";
 
-    select.appendChild(firstOption);
+    select.appendChild(placeholder);
 
-    services.forEach(service => {
+    servicesList.forEach(service => {
         const option = document.createElement("option");
 
-        option.value = service.id;
-        option.textContent =
-            lang === "en" && service.title_en
-                ? service.title_en
-                : service.title_ar;
+        option.value = service.value;
+        option.textContent = service[lang];
 
         select.appendChild(option);
     });
+
+    select.value = selectedValue;
 }
 
 // ==========================================
-// المقالات المنشورة
+// حقل الخدمة الأخرى
 // ==========================================
 
-async function loadArticles() {
-    const container = document.getElementById("dynamicArticles");
+const serviceSelect = document.getElementById("requestService");
+const otherServiceBox = document.getElementById("otherServiceBox");
+const otherServiceInput = document.getElementById("otherService");
 
-    if (!container) return;
+if (serviceSelect && otherServiceBox && otherServiceInput) {
 
-    const db = getDatabase();
+    function toggleOtherService() {
+        const isOther = serviceSelect.value === "خدمة أخرى";
 
-    if (!db) return;
+        otherServiceBox.hidden = !isOther;
+        otherServiceInput.required = isOther;
 
-    container.innerHTML = "<p>جاري تحميل المقالات...</p>";
-
-    const { data, error } = await db
-        .from("articles")
-        .select("*")
-        .eq("is_published", true)
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        console.error("Articles error:", error);
-        container.textContent = "تعذر تحميل المقالات حالياً.";
-        return;
-    }
-
-    container.innerHTML = "";
-
-    if (!data || data.length === 0) {
-        container.textContent = "لا توجد مقالات منشورة حالياً.";
-        return;
-    }
-
-    const lang = currentLanguage();
-
-    data.forEach(article => {
-        const card = document.createElement("article");
-        card.className = "card dynamic-card";
-
-        if (article.image_url) {
-            const img = document.createElement("img");
-            img.src = article.image_url;
-            img.alt = "";
-            img.loading = "lazy";
-            img.className = "dynamic-image";
-            card.appendChild(img);
+        if (!isOther) {
+            otherServiceInput.value = "";
         }
+    }
 
-        const category = document.createElement("span");
-        category.className = "dynamic-category";
-        category.textContent = article.category || "NMSC";
+    serviceSelect.addEventListener("change", toggleOtherService);
 
-        const title = document.createElement("h3");
-        title.textContent =
-            lang === "en" && article.title_en
-                ? article.title_en
-                : article.title_ar;
-
-        const content = document.createElement("p");
-        content.textContent =
-            lang === "en" && article.content_en
-                ? article.content_en
-                : article.content_ar || "";
-
-        card.append(category, title, content);
-        container.appendChild(card);
-    });
+    toggleOtherService();
 }
 
 // ==========================================
-// المشاريع والأعمال
-// ==========================================
-
-async function loadProjects() {
-    const container = document.getElementById("dynamicProjects");
-
-    if (!container) return;
-
-    const db = getDatabase();
-
-    if (!db) return;
-
-    container.innerHTML = "<p>جاري تحميل المشاريع...</p>";
-
-    const { data, error } = await db
-        .from("portfolio")
-        .select("*")
-        .eq("is_visible", true)
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        console.error("Projects error:", error);
-        container.textContent = "تعذر تحميل المشاريع حالياً.";
-        return;
-    }
-
-    container.innerHTML = "";
-
-    if (!data || data.length === 0) {
-        container.textContent = "لا توجد مشاريع معروضة حالياً.";
-        return;
-    }
-
-    data.forEach(project => {
-        const card = document.createElement("article");
-        card.className = "card dynamic-card";
-
-        if (project.image_url) {
-            const img = document.createElement("img");
-            img.src = project.image_url;
-            img.alt = "";
-            img.loading = "lazy";
-            img.className = "dynamic-image";
-            card.appendChild(img);
-        }
-
-        const title = document.createElement("h3");
-        title.textContent = project.title_ar || "";
-
-        const description = document.createElement("p");
-        description.textContent = project.description_ar || "";
-
-        card.append(title, description);
-
-        if (project.project_url) {
-            const link = document.createElement("a");
-            link.href = project.project_url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.className = "btn gold";
-            link.textContent = "عرض المشروع";
-            card.appendChild(link);
-        }
-
-        container.appendChild(card);
-    });
-}
-
-// ==========================================
-// إرسال طلب خدمة
+// إرسال الطلب عبر واتساب
 // ==========================================
 
 const requestForm = document.getElementById("serviceRequestForm");
 
 if (requestForm) {
-    requestForm.addEventListener("submit", async function(event) {
+
+    requestForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
-        const db = getDatabase();
+        const lang = document.documentElement.lang || "ar";
 
-        if (!db) {
-            alert("تعذر الاتصال بالخادم.");
+        const messageElement = document.getElementById("requestMessage");
+
+        if (!requestForm.checkValidity()) {
+            requestForm.reportValidity();
             return;
         }
 
-        const submitButton = requestForm.querySelector(
-            'button[type="submit"]'
-        );
+        const clientName =
+            document.getElementById("clientName").value.trim();
 
-        const message = document.getElementById("requestMessage");
+        const phone =
+            document.getElementById("clientPhone").value.trim();
 
-        const formData = new FormData(requestForm);
+        const email =
+            document.getElementById("clientEmail").value.trim();
 
-        const clientName = String(formData.get("client_name") || "").trim();
-        const phone = String(formData.get("phone") || "").trim();
-        const email = String(formData.get("email") || "").trim();
-        const serviceId = formData.get("service_id");
-        const details = String(formData.get("details") || "").trim();
+        const selectedService =
+            document.getElementById("requestService").value;
 
-        if (!clientName || !phone) {
-            if (message) {
-                message.textContent = "يرجى إدخال الاسم ورقم الهاتف.";
-            }
-            return;
-        }
+        const details =
+            document.getElementById("requestDetails").value.trim();
 
-        submitButton.disabled = true;
-        submitButton.textContent = "جاري الإرسال...";
+        let serviceName = selectedService;
 
-        const { error } = await db
-            .from("service_requests")
-            .insert({
-                client_name: clientName,
-                phone: phone,
-                email: email || null,
-                service_id: serviceId ? Number(serviceId) : null,
-                details: details,
-                status: "pending"
-            });
+        if (selectedService === "خدمة أخرى") {
+            const otherService =
+                document.getElementById("otherService").value.trim();
 
-        submitButton.disabled = false;
-        submitButton.textContent =
-            currentLanguage() === "en" ? "Send Request" : "إرسال الطلب";
-
-        if (error) {
-            console.error("Request error:", error);
-
-            if (message) {
-                message.textContent =
-                    "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى.";
+            if (!otherService) {
+                document.getElementById("otherService").reportValidity();
+                return;
             }
 
-            return;
+            serviceName = otherService;
         }
 
-        requestForm.reset();
+        let message;
 
-        if (message) {
-            message.textContent =
-                currentLanguage() === "en"
-                    ? "Your request has been sent successfully."
-                    : "تم إرسال طلبك بنجاح، وسنتواصل معك قريباً.";
+        if (lang === "en") {
+
+            message =
+`New Service Request - Nibras Al-Maarifa (NMSC)
+
+Client Name: ${clientName}
+Phone Number: ${phone}
+Email: ${email || "Not provided"}
+Requested Service: ${serviceName}
+
+Request Details:
+${details || "No additional details"}
+
+Sent via NMSC Website.`;
+
+        } else {
+
+            message =
+`طلب خدمة جديد - نبراس المعرفة (NMSC)
+
+الاسم الكامل: ${clientName}
+رقم الهاتف: ${phone}
+البريد الإلكتروني: ${email || "غير محدد"}
+الخدمة المطلوبة: ${serviceName}
+
+تفاصيل الطلب:
+${details || "لا توجد تفاصيل إضافية"}
+
+تم إرسال الطلب عبر موقع نبراس المعرفة.`;
+
+        }
+
+        const whatsappNumber = "970599811074";
+
+        const whatsappURL =
+            "https://wa.me/" +
+            whatsappNumber +
+            "?text=" +
+            encodeURIComponent(message);
+
+        // فتح واتساب
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+        if (messageElement) {
+            messageElement.textContent =
+                lang === "en"
+                    ? "Your request is ready. Please send the message through WhatsApp to complete your request."
+                    : "تم تجهيز طلبك. أرسل الرسالة من واتساب لإتمام الطلب.";
         }
     });
 }
 
 // ==========================================
-// تشغيل الموقع
+// نهاية الملف
 // ==========================================
-
-document.addEventListener("DOMContentLoaded", () => {
-    loadServices();
-    loadArticles();
-    loadProjects();
-});
