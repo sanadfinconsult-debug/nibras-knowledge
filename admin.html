@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة | نبراس المعرفة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,sans-serif;background:#f3f6fa;color:#23354b}
+button,input,textarea,select{font-family:inherit}
+.sidebar{position:fixed;right:0;top:0;width:250px;height:100vh;background:#092b50;color:white;padding:25px 15px;z-index:10;overflow-y:auto}
+.brand{text-align:center;padding:10px 5px 25px;border-bottom:1px solid #ffffff22;margin-bottom:20px}
+.brand img{width:75px;height:75px;object-fit:contain;margin-bottom:10px}
+.brand h2{font-size:17px}
+.brand p{font-size:11px;color:#d5bd83}
+.nav button{width:100%;display:block;text-align:right;background:none;border:0;color:#dce8f5;padding:12px 14px;border-radius:9px;margin:5px 0;cursor:pointer;font-size:14px}
+.nav button:hover,.nav button.active{background:#ffffff1c;color:#e7c46f}
+.logout{margin-top:30px!important;color:#ffb8b8!important}
+.main{margin-right:250px;padding:25px;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.topbar h1{font-size:23px;color:#092b50}
+.topbar button,.primary{background:#123c68;color:white;border:0;border-radius:8px;padding:10px 17px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-bottom:25px}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 15px #173b6010;border:1px solid #e8edf3}
+.card p{font-size:13px;color:#758397}
+.card strong{display:block;font-size:27px;color:#123c68;margin-top:8px}
+.panel{background:white;border-radius:13px;padding:22px;margin-bottom:20px;box-shadow:0 3px 15px #173b600a}
+.panel h2{font-size:18px;color:#123c68;margin-bottom:18px}
+.section{display:none}
+.section.active{display:block}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px 10px;border-bottom:1px solid #edf0f4;text-align:right;font-size:13px}
+th{background:#f6f8fb;color:#123c68}
+.action{border:0;padding:6px 10px;border-radius:6px;cursor:pointer;margin:2px;font-size:12px}
+.edit{background:#e7f0fa;color:#164b7d}
+.delete{background:#ffeded;color:#b42323}
+.status{background:#e8f6ed;color:#217347}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;margin-bottom:5px;font-weight:700}
+.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #dce3eb;border-radius:8px;outline:none;background:white}
+.field textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.toolbar input{padding:10px;border:1px solid #dce3eb;border-radius:8px;max-width:280px;width:100%}
+.message{padding:12px;border-radius:8px;margin-bottom:15px;display:none;font-size:13px}
+.error{display:block;background:#ffeded;color:#a32020}
+.success{display:block;background:#e8f6ed;color:#17653b}
+.empty{text-align:center;padding:25px;color:#8995a4}
+#loading{text-align:center;padding:60px;color:#123c68}
+@media(max-width:750px){
+.sidebar{width:145px;padding:15px 8px}
+.brand img{width:55px;height:55px}
+.brand h2{font-size:13px}
+.brand p{font-size:9px}
+.nav button{font-size:11px;padding:10px 7px}
+.main{margin-right:145px;padding:14px 10px}
+.topbar h1{font-size:17px}
+.topbar button{font-size:11px;padding:8px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card{padding:13px}
+.card strong{font-size:22px}
+.panel{padding:13px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <img src="assets/logo.webp" alt="نبراس المعرفة">
+        <h2>نبراس المعرفة</h2>
+        <p>لوحة الإدارة</p>
+    </div>
+
+    <nav class="nav">
+        <button class="active" data-section="home">🏠 الرئيسية</button>
+        <button data-section="services">💼 الخدمات</button>
+        <button data-section="articles">📝 المقالات</button>
+        <button data-section="portfolio">📁 المشاريع والأعمال</button>
+        <button data-section="requests">📩 طلبات العملاء</button>
+        <button data-section="settings">⚙️ إعدادات الموقع</button>
+        <button class="logout" id="logoutBtn">🚪 تسجيل الخروج</button>
+    </nav>
+</aside>
+
+<main class="main">
+
+<div id="loading">جارٍ التحقق من صلاحيات المدير...</div>
+
+<div id="dashboard" style="display:none">
+
+    <header class="topbar">
+        <h1 id="pageTitle">الرئيسية</h1>
+        <button onclick="refreshAll()">🔄 تحديث البيانات</button>
+    </header>
+
+    <div id="message" class="message"></div>
+
+    <section class="section active" id="home">
+        <div class="cards">
+            <div class="card"><p>إجمالي الخدمات</p><strong id="totalServices">0</strong></div>
+            <div class="card"><p>الخدمات النشطة</p><strong id="activeServices">0</strong></div>
+            <div class="card"><p>إجمالي المقالات</p><strong id="totalArticles">0</strong></div>
+            <div class="card"><p>المقالات المنشورة</p><strong id="publishedArticles">0</strong></div>
+            <div class="card"><p>المشاريع</p><strong id="totalPortfolio">0</strong></div>
+            <div class="card"><p>طلبات العملاء</p><strong id="totalRequests">0</strong></div>
+            <div class="card"><p>الطلبات المعلقة</p><strong id="pendingRequests">0</strong></div>
+        </div>
+
+        <div class="panel">
+            <h2>مرحباً بك في لوحة إدارة نبراس المعرفة</h2>
+            <p>من هنا يمكنك إدارة الخدمات والمقالات والمشاريع وطلبات العملاء وإعدادات الموقع.</p>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="panel">
+            <div class="toolbar">
+                <h2>إدارة الخدمات</h2>
+                <button class="primary" onclick="addService()">＋ إضافة خدمة</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>الخدمة</th><th>الوصف</th><th>الترتيب</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+                    <tbody id="servicesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="articles">
+        <div class="panel">
+            <div class="toolbar">
+                <h2>إدارة المقالات</h2>
+                <button class="primary" onclick="addArticle()">＋ إضافة مقال</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>العنوان</th><th>التصنيف</th><th>تاريخ الإضافة</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+                    <tbody id="articlesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="portfolio">
+        <div class="panel">
+            <div class="toolbar">
+                <h2>إدارة المشاريع والأعمال</h2>
+                <button class="primary" onclick="addPortfolio()">＋ إضافة مشروع</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>اسم المشروع</th><th>الوصف</th><th>الرابط</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+                    <tbody id="portfolioBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="requests">
+        <div class="panel">
+            <h2>طلبات العملاء</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>العميل</th><th>الهاتف</th><th>البريد</th><th>التفاصيل</th><th>الحالة</th><th>التاريخ</th><th>الإجراء</th></tr></thead>
+                    <tbody id="requestsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="settings">
+        <div class="panel">
+            <div class="toolbar">
+                <h2>إعدادات الموقع</h2>
+                <button class="primary" onclick="addSetting()">＋ إضافة إعداد</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>اسم الإعداد</th><th>القيمة</th><th>الإجراءات</th></tr></thead>
+                    <tbody id="settingsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const db = window.db;
+
+let servicesData = [];
+let articlesData = [];
+let portfolioData = [];
+let requestsData = [];
+let settingsData = [];
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function showMessage(text, type="success") {
+    const box = $("message");
+    box.textContent = text;
+    box.className = "message " + type;
+    window.scrollTo({top:0,behavior:"smooth"});
+    setTimeout(() => box.className = "message", 5000);
+}
+
+function dateText(value) {
+    return value ? new Date(value).toLocaleDateString("ar") : "—";
+}
+
+async function verifyAdmin() {
+    try {
+        const {data:{session},error} = await db.auth.getSession();
+        if(error) throw error;
+
+        if(!session) {
+            location.replace("login.html");
+            return;
+        }
+
+        const {data,error:adminError} = await db
+            .from("admin_users")
+            .select("user_id")
+            .eq("user_id",session.user.id)
+            .maybeSingle();
+
+        if(adminError) throw adminError;
+
+        if(!data) {
+            await db.auth.signOut();
+            location.replace("login.html");
+            return;
+        }
+
+        $("loading").style.display = "none";
+        $("dashboard").style.display = "block";
+        await refreshAll();
+
+    } catch(error) {
+        $("loading").textContent = "تعذر التحقق من الصلاحيات: " + error.message;
+    }
+}
+
+document.querySelectorAll(".nav button[data-section]").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+
+        button.classList.add("active");
+        $(button.dataset.section).classList.add("active");
+        $("pageTitle").textContent = button.textContent.trim();
+    });
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+    await db.auth.signOut();
+    location.replace("login.html");
+});
+
+async function loadServices() {
+    const {data,error} = await db.from("services").select("*").order("sort_order");
+    if(error) throw error;
+    servicesData = data || [];
+
+    $("totalServices").textContent = servicesData.length;
+    $("activeServices").textContent = servicesData.filter(x=>x.is_active).length;
+
+    $("servicesBody").innerHTML = servicesData.map(x=>`
+        <tr>
+            <td>${escapeHTML(x.title_ar)}</td>
+            <td>${escapeHTML(x.description_ar)}</td>
+            <td>${x.sort_order ?? 0}</td>
+            <td>${x.is_active ? "نشطة" : "متوقفة"}</td>
+            <td>
+                <button class="action edit" onclick="editService(${x.id})">تعديل</button>
+                <button class="action delete" onclick="deleteItem('services',${x.id})">حذف</button>
+            </td>
+        </tr>
+    `).join("") || '<tr><td colspan="5" class="empty">لا توجد خدمات</td></tr>';
+}
+
+async function addService() {
+    const title_ar = prompt("اسم الخدمة بالعربية:");
+    if(title_ar === null || !title_ar.trim()) return;
+
+    const title_en = prompt("اسم الخدمة بالإنجليزية (اختياري):") || "";
+    const description_ar = prompt("وصف الخدمة:") || "";
+    const description_en = prompt("الوصف بالإنجليزية (اختياري):") || "";
+    const icon = prompt("أيقونة الخدمة (مثلاً 💼):","💼") || "💼";
+    const sort_order = Number(prompt("ترتيب الخدمة:","0") || 0);
+
+    const {error} = await db.from("services").insert({
+        title_ar,title_en,description_ar,description_en,icon,
+        sort_order,is_active:true
+    });
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تمت إضافة الخدمة بنجاح");
+    await refreshAll();
+}
+
+async function editService(id) {
+    const x = servicesData.find(a=>a.id===id);
+    if(!x) return;
+
+    const title_ar = prompt("اسم الخدمة:",x.title_ar);
+    if(title_ar === null || !title_ar.trim()) return;
+
+    const description_ar = prompt("وصف الخدمة:",x.description_ar || "") ?? x.description_ar;
+    const title_en = prompt("الاسم بالإنجليزية:",x.title_en || "") ?? x.title_en;
+    const description_en = prompt("الوصف بالإنجليزية:",x.description_en || "") ?? x.description_en;
+    const icon = prompt("الأيقونة:",x.icon || "💼") ?? x.icon;
+    const sort_order = Number(prompt("الترتيب:",x.sort_order ?? 0) ?? x.sort_order);
+
+    const {error} = await db.from("services").update({
+        title_ar,description_ar,title_en,description_en,icon,sort_order
+    }).eq("id",id);
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تم تعديل الخدمة");
+    await refreshAll();
+}
+
+async function loadArticles() {
+    const {data,error} = await db.from("articles").select("*").order("created_at",{ascending:false});
+    if(error) throw error;
+    articlesData = data || [];
+
+    $("totalArticles").textContent = articlesData.length;
+    $("publishedArticles").textContent = articlesData.filter(x=>x.is_published).length;
+
+    $("articlesBody").innerHTML = articlesData.map(x=>`
+        <tr>
+            <td>${escapeHTML(x.title_ar)}</td>
+            <td>${escapeHTML(x.category)}</td>
+            <td>${dateText(x.created_at)}</td>
+            <td>${x.is_published ? "منشور" : "مسودة"}</td>
+            <td>
+                <button class="action edit" onclick="editArticle(${x.id})">تعديل</button>
+                <button class="action delete" onclick="deleteItem('articles',${x.id})">حذف</button>
+            </td>
+        </tr>
+    `).join("") || '<tr><td colspan="5" class="empty">لا توجد مقالات</td></tr>';
+}
+
+async function addArticle() {
+    const title_ar = prompt("عنوان المقال بالعربية:");
+    if(title_ar === null || !title_ar.trim()) return;
+
+    const title_en = prompt("العنوان بالإنجليزية (اختياري):") || "";
+    const content_ar = prompt("محتوى المقال:") || "";
+    const content_en = prompt("المحتوى بالإنجليزية (اختياري):") || "";
+    const category = prompt("تصنيف المقال:") || "";
+    const image_url = prompt("رابط صورة المقال (اختياري):") || "";
+
+    const {error} = await db.from("articles").insert({
+        title_ar,title_en,content_ar,content_en,category,image_url,
+        is_published:false
+    });
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تمت إضافة المقال كمسودة");
+    await refreshAll();
+}
+
+async function editArticle(id) {
+    const x = articlesData.find(a=>a.id===id);
+    if(!x) return;
+
+    const title_ar = prompt("عنوان المقال:",x.title_ar);
+    if(title_ar === null || !title_ar.trim()) return;
+
+    const content_ar = prompt("محتوى المقال:",x.content_ar || "") ?? x.content_ar;
+    const title_en = prompt("العنوان بالإنجليزية:",x.title_en || "") ?? x.title_en;
+    const content_en = prompt("المحتوى بالإنجليزية:",x.content_en || "") ?? x.content_en;
+    const category = prompt("التصنيف:",x.category || "") ?? x.category;
+    const image_url = prompt("رابط الصورة:",x.image_url || "") ?? x.image_url;
+
+    const {error} = await db.from("articles").update({
+        title_ar,content_ar,title_en,content_en,category,image_url
+    }).eq("id",id);
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تم تعديل المقال");
+    await refreshAll();
+}
+
+async function loadPortfolio() {
+    const {data,error} = await db.from("portfolio").select("*").order("created_at",{ascending:false});
+    if(error) throw error;
+    portfolioData = data || [];
+
+    $("totalPortfolio").textContent = portfolioData.length;
+
+    $("portfolioBody").innerHTML = portfolioData.map(x=>`
+        <tr>
+            <td>${escapeHTML(x.title_ar)}</td>
+            <td>${escapeHTML(x.description_ar)}</td>
+            <td>${x.project_url ? `<a href="${escapeHTML(x.project_url)}" target="_blank" rel="noopener">فتح الرابط</a>` : "—"}</td>
+            <td>${x.is_visible ? "ظاهر" : "مخفي"}</td>
+            <td>
+                <button class="action edit" onclick="editPortfolio(${x.id})">تعديل</button>
+                <button class="action delete" onclick="deleteItem('portfolio',${x.id})">حذف</button>
+            </td>
+        </tr>
+    `).join("") || '<tr><td colspan="5" class="empty">لا توجد مشاريع</td></tr>';
+}
+
+async function addPortfolio() {
+    const title_ar = prompt("اسم المشروع:");
+    if(title_ar === null || !title_ar.trim()) return;
+
+    const description_ar = prompt("وصف المشروع:") || "";
+    const image_url = prompt("رابط صورة المشروع (اختياري):") || "";
+    const project_url = prompt("رابط المشروع (اختياري):") || "";
+
+    const {error} = await db.from("portfolio").insert({
+        title_ar,description_ar,image_url,project_url,is_visible:true
+    });
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تمت إضافة المشروع");
+    await refreshAll();
+}
+
+async function editPortfolio(id) {
+    const x = portfolioData.find(a=>a.id===id);
+    if(!x) return;
+
+    const title_ar = prompt("اسم المشروع:",x.title_ar);
+    if(title_ar === null || !title_ar.trim()) return;
+
+    const description_ar = prompt("الوصف:",x.description_ar || "") ?? x.description_ar;
+    const image_url = prompt("رابط الصورة:",x.image_url || "") ?? x.image_url;
+    const project_url = prompt("رابط المشروع:",x.project_url || "") ?? x.project_url;
+
+    const {error} = await db.from("portfolio").update({
+        title_ar,description_ar,image_url,project_url
+    }).eq("id",id);
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تم تعديل المشروع");
+    await refreshAll();
+}
+
+async function loadRequests() {
+    const {data,error} = await db.from("service_requests").select("*").order("created_at",{ascending:false});
+    if(error) throw error;
+    requestsData = data || [];
+
+    $("totalRequests").textContent = requestsData.length;
+    $("pendingRequests").textContent = requestsData.filter(x=>x.status==="pending").length;
+
+    $("requestsBody").innerHTML = requestsData.map(x=>`
+        <tr>
+            <td>${escapeHTML(x.client_name)}</td>
+            <td>${escapeHTML(x.phone)}</td>
+            <td>${escapeHTML(x.email)}</td>
+            <td>${escapeHTML(x.details)}</td>
+            <td>${escapeHTML(x.status)}</td>
+            <td>${dateText(x.created_at)}</td>
+            <td><button class="action edit" onclick="changeRequestStatus(${x.id})">تغيير الحالة</button></td>
+        </tr>
+    `).join("") || '<tr><td colspan="7" class="empty">لا توجد طلبات</td></tr>';
+}
+
+async function changeRequestStatus(id) {
+    const x = requestsData.find(a=>a.id===id);
+    if(!x) return;
+
+    const status = prompt("أدخل الحالة الجديدة (pending / processing / completed / cancelled):",x.status || "pending");
+    if(status === null || !status.trim()) return;
+
+    const {error} = await db.from("service_requests").update({status:status.trim()}).eq("id",id);
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تم تحديث حالة الطلب");
+    await refreshAll();
+}
+
+async function loadSettings() {
+    const {data,error} = await db.from("site_settings").select("*").order("id");
+    if(error) throw error;
+    settingsData = data || [];
+
+    $("settingsBody").innerHTML = settingsData.map(x=>`
+        <tr>
+            <td>${escapeHTML(x.setting_key)}</td>
+            <td>${escapeHTML(x.setting_value)}</td>
+            <td>
+                <button class="action edit" onclick="editSetting(${x.id})">تعديل</button>
+                <button class="action delete" onclick="deleteItem('site_settings',${x.id})">حذف</button>
+            </td>
+        </tr>
+    `).join("") || '<tr><td colspan="3" class="empty">لا توجد إعدادات</td></tr>';
+}
+
+async function addSetting() {
+    const setting_key = prompt("اسم الإعداد:");
+    if(setting_key === null || !setting_key.trim()) return;
+
+    const setting_value = prompt("قيمة الإعداد:") || "";
+
+    const {error} = await db.from("site_settings").insert({
+        setting_key:setting_key.trim(),setting_value
+    });
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تمت إضافة الإعداد");
+    await refreshAll();
+}
+
+async function editSetting(id) {
+    const x = settingsData.find(a=>a.id===id);
+    if(!x) return;
+
+    const setting_value = prompt("قيمة الإعداد:",x.setting_value || "");
+    if(setting_value === null) return;
+
+    const {error} = await db.from("site_settings").update({
+        setting_value,updated_at:new Date().toISOString()
+    }).eq("id",id);
+
+    if(error) return showMessage(error.message,"error");
+    showMessage("تم تعديل الإعداد");
+    await refreshAll();
+}
+
+async function deleteItem(table,id) {
+    if(!confirm("هل أنت متأكد من حذف هذا السجل؟ لا يمكن التراجع عن الحذف.")) return;
+
+    const {error} = await db.from(table).delete().eq("id",id);
+    if(error) return showMessage(error.message,"error");
+
+    showMessage("تم الحذف بنجاح");
+    await refreshAll();
+}
+
+async function refreshAll() {
+    try {
+        await Promise.all([
+            loadServices(),
+            loadArticles(),
+            loadPortfolio(),
+            loadRequests(),
+            loadSettings()
+        ]);
+        showMessage("تم تحديث بيانات لوحة الإدارة");
+    } catch(error) {
+        showMessage("حدث خطأ أثناء تحميل البيانات: " + error.message,"error");
+    }
+}
+
+verifyAdmin();
+</script>
+
+</body>
+</html>
