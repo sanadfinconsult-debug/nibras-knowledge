@@ -1,7 +1,5 @@
-
 // ==========================================
 // NMSC - Main Website Script
-// Nibras Al-Maarifa for Studies and Consulting
 // ==========================================
 
 const body = document.body;
@@ -11,150 +9,143 @@ const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("navLinks");
 
 // ==========================================
-// الخدمات
-// ==========================================
-
-const servicesList = [
-  {
-    value: "خدمات التحليل الإحصائي",
-    ar: "خدمات التحليل الإحصائي",
-    en: "Statistical Analysis Services"
-  },
-  {
-    value: "خدمات البحث العلمي",
-    ar: "خدمات البحث العلمي",
-    en: "Scientific Research Services"
-  },
-  {
-    value: "خدمات تطوير المؤسسات",
-    ar: "خدمات تطوير المؤسسات",
-    en: "Institutional Development Services"
-  },
-  {
-    value: "خدمات إدارة المشاريع",
-    ar: "خدمات إدارة المشاريع",
-    en: "Project Management Services"
-  },
-  {
-    value: "خدمة أخرى",
-    ar: "خدمة أخرى",
-    en: "Other Service"
-  }
-];
-
-// ==========================================
-// الوضع الليلي
+// اللغة والثيم
 // ==========================================
 
 function setTheme(mode) {
-  const isDark = mode === "dark";
+    body.classList.toggle("dark", mode === "dark");
 
-  body.classList.toggle("dark", isDark);
+    if (themeBtn) {
+        themeBtn.textContent = mode === "dark" ? "☀" : "☾";
+    }
 
-  if (themeBtn) {
-    themeBtn.textContent = isDark ? "☀" : "☾";
-    themeBtn.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
-    themeBtn.title = isDark
-      ? "الوضع النهاري"
-      : "الوضع الليلي";
-  }
-
-  try {
-    localStorage.setItem("nmsc-theme", isDark ? "dark" : "light");
-  } catch (error) {
-    console.warn("Theme preference could not be saved.");
-  }
+    localStorage.setItem("nmsc-theme", mode);
 }
 
-// ==========================================
-// قائمة الخدمات حسب اللغة
-// ==========================================
+function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-function updateServiceOptions(lang) {
-  const select = document.getElementById("requestService");
+    document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+        el.innerHTML = el.dataset[lang];
+    });
 
-  if (!select) return;
+    if (langBtn) {
+        langBtn.textContent = lang === "ar" ? "EN" : "ع";
+    }
 
-  const selectedValue = select.value;
-
-  select.innerHTML = "";
-
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent =
-    lang === "en" ? "Choose a service" : "اختر الخدمة";
-
-  select.appendChild(placeholder);
-
-  servicesList.forEach(service => {
-    const option = document.createElement("option");
-
-    option.value = service.value;
-    option.textContent = service[lang];
-
-    select.appendChild(option);
-  });
-
-  // الاحتفاظ بالخدمة المختارة عند تبديل اللغة
-  select.value = selectedValue;
+    localStorage.setItem("nmsc-language", lang);
+    updateServiceOptions(lang);
 }
 
-// ==========================================
-// تحديث الحقول والـ placeholders
-// ==========================================
+if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+        setTheme(body.classList.contains("dark") ? "light" : "dark");
+    });
+}
 
-function updatePlaceholders(lang) {
-  document.querySelectorAll("[data-placeholder-ar][data-placeholder-en]")
-    .forEach(element => {
-      element.placeholder = element.dataset[
-        lang === "en" ? "placeholderEn" : "placeholderAr"
-      ];
+if (langBtn) {
+    langBtn.addEventListener("click", () => {
+        setLanguage(
+            document.documentElement.lang === "ar" ? "en" : "ar"
+        );
+    });
+}
+
+if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+        nav.classList.toggle("open");
+    });
+
+    nav.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => nav.classList.remove("open"));
     });
 }
 
 // ==========================================
-// تغيير اللغة
+// تهيئة الموقع
 // ==========================================
 
-function setLanguage(lang) {
-  const currentLang = lang === "en" ? "en" : "ar";
+setTheme(localStorage.getItem("nmsc-theme") || "light");
 
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+const savedLanguage = localStorage.getItem("nmsc-language") || "ar";
 
-  // تحديث النصوص التي تحتوي على ترجمة
-  document.querySelectorAll("[data-ar][data-en]").forEach(element => {
-    const translation = currentLang === "en"
-      ? element.dataset.en
-      : element.dataset.ar;
+document.documentElement.lang = savedLanguage;
+document.documentElement.dir = savedLanguage === "ar" ? "rtl" : "ltr";
 
-    if (translation !== undefined) {
-      element.innerHTML = translation;
+document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+    el.innerHTML = el.dataset[savedLanguage];
+});
+
+if (langBtn) {
+    langBtn.textContent = savedLanguage === "ar" ? "EN" : "ع";
+}
+
+// السنة
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = "2027";
+}
+
+// ==========================================
+// قائمة الخدمات
+// ==========================================
+
+const servicesList = [
+    {
+        value: "خدمات التحليل الإحصائي",
+        ar: "خدمات التحليل الإحصائي",
+        en: "Statistical Analysis Services"
+    },
+    {
+        value: "خدمات البحث العلمي",
+        ar: "خدمات البحث العلمي",
+        en: "Scientific Research Services"
+    },
+    {
+        value: "خدمات تطوير المؤسسات",
+        ar: "خدمات تطوير المؤسسات",
+        en: "Institutional Development Services"
+    },
+    {
+        value: "خدمات إدارة المشاريع",
+        ar: "خدمات إدارة المشاريع",
+        en: "Project Management Services"
+    },
+    {
+        value: "خدمة أخرى",
+        ar: "خدمة أخرى",
+        en: "Other Service"
     }
-  });
+];
 
-  // زر اللغة
-  if (langBtn) {
-    langBtn.textContent = currentLang === "ar" ? "EN" : "ع";
-    langBtn.setAttribute(
-      "aria-label",
-      currentLang === "ar" ? "Switch to English" : "التبديل إلى العربية"
-    );
-  }
+function updateServiceOptions(lang) {
+    const select = document.getElementById("requestService");
 
-  updateServiceOptions(currentLang);
-  updatePlaceholders(currentLang);
-  updateOtherServiceField();
-  updateRequestMessageLanguage(currentLang);
+    if (!select) return;
 
-  try {
-    localStorage.setItem("nmsc-language", currentLang);
-  } catch (error) {
-    console.warn("Language preference could not be saved.");
-  }
+    const selectedValue = select.value;
+
+    select.innerHTML = "";
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent =
+        lang === "en" ? "Choose a service" : "اختر الخدمة";
+
+    select.appendChild(placeholder);
+
+    servicesList.forEach(service => {
+        const option = document.createElement("option");
+
+        option.value = service.value;
+        option.textContent = service[lang];
+
+        select.appendChild(option);
+    });
+
+    select.value = selectedValue;
 }
 
 // ==========================================
@@ -165,144 +156,22 @@ const serviceSelect = document.getElementById("requestService");
 const otherServiceBox = document.getElementById("otherServiceBox");
 const otherServiceInput = document.getElementById("otherService");
 
-function updateOtherServiceField() {
-  if (!serviceSelect || !otherServiceBox || !otherServiceInput) {
-    return;
-  }
+if (serviceSelect && otherServiceBox && otherServiceInput) {
 
-  const isOther = serviceSelect.value === "خدمة أخرى";
+    function toggleOtherService() {
+        const isOther = serviceSelect.value === "خدمة أخرى";
 
-  otherServiceBox.hidden = !isOther;
-  otherServiceInput.required = isOther;
+        otherServiceBox.hidden = !isOther;
+        otherServiceInput.required = isOther;
 
-  if (!isOther) {
-    otherServiceInput.value = "";
-  }
-}
-
-if (serviceSelect) {
-  serviceSelect.addEventListener("change", updateOtherServiceField);
-}
-
-// ==========================================
-// رسالة حالة الطلب
-// ==========================================
-
-function updateRequestMessageLanguage(lang) {
-  const messageElement = document.getElementById("requestMessage");
-
-  if (!messageElement) return;
-
-  // لا نمسح رسالة الحالة عند تبديل اللغة إذا كانت فارغة
-  if (!messageElement.dataset.messageType) return;
-
-  const type = messageElement.dataset.messageType;
-
-  if (type === "ready") {
-    messageElement.textContent = lang === "en"
-      ? "Your request is ready. Please send the message through WhatsApp to complete your request."
-      : "تم تجهيز طلبك. أرسل الرسالة من واتساب لإتمام الطلب.";
-  }
-}
-
-// ==========================================
-// القائمة الرئيسية على الهاتف
-// ==========================================
-
-function closeMenu() {
-  if (!nav || !menuBtn) return;
-
-  nav.classList.remove("open");
-  menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.textContent = "☰";
-}
-
-function toggleMenu() {
-  if (!nav || !menuBtn) return;
-
-  const isOpen = nav.classList.toggle("open");
-
-  menuBtn.setAttribute("aria-expanded", String(isOpen));
-  menuBtn.textContent = isOpen ? "✕" : "☰";
-}
-
-if (menuBtn && nav) {
-  menuBtn.addEventListener("click", toggleMenu);
-
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  // إغلاق القائمة عند الضغط خارجها
-  document.addEventListener("click", event => {
-    const clickedInsideNav = nav.contains(event.target);
-    const clickedMenuButton = menuBtn.contains(event.target);
-
-    if (!clickedInsideNav && !clickedMenuButton) {
-      closeMenu();
+        if (!isOther) {
+            otherServiceInput.value = "";
+        }
     }
-  });
 
-  // إغلاق القائمة بزر Escape
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  });
+    serviceSelect.addEventListener("change", toggleOtherService);
 
-  // إغلاق القائمة عند الانتقال إلى شاشة الكمبيوتر
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) {
-      closeMenu();
-    }
-  });
-}
-
-// ==========================================
-// أزرار اللغة والثيم
-// ==========================================
-
-if (themeBtn) {
-  themeBtn.addEventListener("click", () => {
-    const nextMode = body.classList.contains("dark")
-      ? "light"
-      : "dark";
-
-    setTheme(nextMode);
-  });
-}
-
-if (langBtn) {
-  langBtn.addEventListener("click", () => {
-    const nextLanguage =
-      document.documentElement.lang === "ar" ? "en" : "ar";
-
-    setLanguage(nextLanguage);
-  });
-}
-
-// ==========================================
-// تهيئة الموقع
-// ==========================================
-
-let savedTheme = "light";
-let savedLanguage = "ar";
-
-try {
-  savedTheme = localStorage.getItem("nmsc-theme") || "light";
-  savedLanguage = localStorage.getItem("nmsc-language") || "ar";
-} catch (error) {
-  console.warn("Saved preferences could not be loaded.");
-}
-
-setTheme(savedTheme);
-setLanguage(savedLanguage);
-
-// السنة في التذييل
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = "2027";
+    toggleOtherService();
 }
 
 // ==========================================
@@ -312,60 +181,54 @@ if (yearElement) {
 const requestForm = document.getElementById("serviceRequestForm");
 
 if (requestForm) {
-  requestForm.addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    const lang = document.documentElement.lang || "ar";
-    const messageElement = document.getElementById("requestMessage");
+    requestForm.addEventListener("submit", function(event) {
 
-    // التحقق من الحقول المطلوبة
-    if (!requestForm.checkValidity()) {
-      requestForm.reportValidity();
-      return;
-    }
+        event.preventDefault();
 
-    const clientName =
-      document.getElementById("clientName").value.trim();
+        const lang = document.documentElement.lang || "ar";
 
-    const phone =
-      document.getElementById("clientPhone").value.trim();
+        const messageElement = document.getElementById("requestMessage");
 
-    const email =
-      document.getElementById("clientEmail").value.trim();
+        if (!requestForm.checkValidity()) {
+            requestForm.reportValidity();
+            return;
+        }
 
-    const selectedService =
-      document.getElementById("requestService").value;
+        const clientName =
+            document.getElementById("clientName").value.trim();
 
-    const details =
-      document.getElementById("requestDetails").value.trim();
+        const phone =
+            document.getElementById("clientPhone").value.trim();
 
-    let serviceName = selectedService;
+        const email =
+            document.getElementById("clientEmail").value.trim();
 
-    // التحقق من الخدمة الأخرى
-    if (selectedService === "خدمة أخرى") {
-      const otherService =
-        document.getElementById("otherService").value.trim();
+        const selectedService =
+            document.getElementById("requestService").value;
 
-      if (!otherService) {
-        document.getElementById("otherService").reportValidity();
-        return;
-      }
+        const details =
+            document.getElementById("requestDetails").value.trim();
 
-      serviceName = otherService;
-    }
+        let serviceName = selectedService;
 
-    let message;
+        if (selectedService === "خدمة أخرى") {
+            const otherService =
+                document.getElementById("otherService").value.trim();
 
-    if (lang === "en") {
-      const translatedService = servicesList.find(
-        service => service.value === selectedService
-      );
+            if (!otherService) {
+                document.getElementById("otherService").reportValidity();
+                return;
+            }
 
-      if (selectedService !== "خدمة أخرى" && translatedService) {
-        serviceName = translatedService.en;
-      }
+            serviceName = otherService;
+        }
 
-      message =
+        let message;
+
+        if (lang === "en") {
+
+            message =
 `New Service Request - Nibras Al-Maarifa (NMSC)
 
 Client Name: ${clientName}
@@ -378,8 +241,9 @@ ${details || "No additional details"}
 
 Sent via NMSC Website.`;
 
-    } else {
-      message =
+        } else {
+
+            message =
 `طلب خدمة جديد - نبراس المعرفة (NMSC)
 
 الاسم الكامل: ${clientName}
@@ -391,39 +255,27 @@ Sent via NMSC Website.`;
 ${details || "لا توجد تفاصيل إضافية"}
 
 تم إرسال الطلب عبر موقع نبراس المعرفة.`;
-    }
 
-    // رقم واتساب الحالي - لم يتم تغييره
-    const whatsappNumber = "970599811074";
+        }
 
-    const whatsappURL =
-      "https://wa.me/" +
-      whatsappNumber +
-      "?text=" +
-      encodeURIComponent(message);
+        const whatsappNumber = "970599811074";
 
-    // إظهار رسالة توضيحية للمستخدم
-    if (messageElement) {
-      messageElement.dataset.messageType = "ready";
-      messageElement.textContent = lang === "en"
-        ? "Your request is ready. Please send the message through WhatsApp to complete your request."
-        : "تم تجهيز طلبك. أرسل الرسالة من واتساب لإتمام الطلب.";
-    }
+        const whatsappURL =
+            "https://wa.me/" +
+            whatsappNumber +
+            "?text=" +
+            encodeURIComponent(message);
 
-    // فتح واتساب
-    const whatsappWindow = window.open(
-      whatsappURL,
-      "_blank",
-      "noopener,noreferrer"
-    );
+        // فتح واتساب
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
-    // إذا منع المتصفح فتح النافذة، نعرض الرابط للمستخدم
-    if (!whatsappWindow && messageElement) {
-      messageElement.textContent = lang === "en"
-        ? "Your browser blocked the WhatsApp window. Please allow pop-ups and try again."
-        : "المتصفح منع فتح واتساب. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.";
-    }
-  });
+        if (messageElement) {
+            messageElement.textContent =
+                lang === "en"
+                    ? "Your request is ready. Please send the message through WhatsApp to complete your request."
+                    : "تم تجهيز طلبك. أرسل الرسالة من واتساب لإتمام الطلب.";
+        }
+    });
 }
 
 // ==========================================
