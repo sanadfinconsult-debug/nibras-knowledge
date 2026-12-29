@@ -1006,3 +1006,31 @@ body.dark #serviceRequestForm label {
     transform: translateY(-5px);
 }
 
+.contact-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 35px;
+}
+
+.contact-heading h2 {
+    font-size: 44px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.contact-heading p {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 2;
+}
+
+@media (max-width: 768px) {
+    .contact-heading h2 {
+        font-size: 32px;
+    }
+
+    .contact-heading p {
+        font-size: 18px;
+    }
+}
+
