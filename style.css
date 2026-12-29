@@ -813,3 +813,166 @@ body.dark #serviceRequestForm label {
     }
 
 }
+
+/* =================================
+   تصميم احترافي لقسم طلب الخدمة
+================================= */
+
+#request {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(8,118,168,.08), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(231,185,78,.10), transparent 28%),
+        var(--surface2);
+}
+
+#request .section-title {
+    margin-bottom: 38px;
+}
+
+#request .section-title span {
+    background: rgba(8,118,168,.10);
+    padding: 5px 20px;
+    border-radius: 30px;
+    margin-bottom: 10px;
+}
+
+#serviceRequestForm {
+    position: relative;
+    max-width: 720px;
+    margin: auto;
+    padding: 38px;
+    text-align: right;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--gold);
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(7,52,91,.12);
+}
+
+#serviceRequestForm::before {
+    content: "NMSC";
+    position: absolute;
+    top: 15px;
+    left: 22px;
+    color: var(--blue);
+    opacity: .10;
+    font-size: 25px;
+    font-weight: 900;
+    direction: ltr;
+}
+
+#serviceRequestForm label {
+    display: block;
+    margin: 18px 0 7px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#serviceRequestForm input,
+#serviceRequestForm select,
+#serviceRequestForm textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all .25s ease;
+}
+
+#serviceRequestForm input:hover,
+#serviceRequestForm select:hover,
+#serviceRequestForm textarea:hover {
+    border-color: var(--blue);
+}
+
+#serviceRequestForm input:focus,
+#serviceRequestForm select:focus,
+#serviceRequestForm textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px rgba(8,118,168,.10);
+}
+
+#serviceRequestForm textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+#serviceRequestForm input::placeholder,
+#serviceRequestForm textarea::placeholder {
+    color: var(--muted);
+    opacity: .65;
+}
+
+#otherServiceBox {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px dashed var(--blue);
+    border-radius: 14px;
+    background: rgba(8,118,168,.05);
+}
+
+#otherServiceBox[hidden] {
+    display: none !important;
+}
+
+#serviceRequestForm button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #0876a8, #06436e);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(8,118,168,.22);
+    transition: all .25s ease;
+}
+
+#serviceRequestForm button[type="submit"]:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(120deg, #09628b, #07345b);
+    box-shadow: 0 12px 25px rgba(8,118,168,.30);
+}
+
+#serviceRequestForm button[type="submit"]:active {
+    transform: scale(.98);
+}
+
+#requestMessage {
+    margin: 15px 0 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+/* تحسين العرض على الهاتف */
+@media(max-width: 680px) {
+    #serviceRequestForm {
+        padding: 28px 18px;
+        border-radius: 19px;
+    }
+
+    #serviceRequestForm::before {
+        font-size: 19px;
+        top: 12px;
+        left: 15px;
+    }
+
+    #serviceRequestForm button[type="submit"] {
+        font-size: 14px;
+    }
+}
+
